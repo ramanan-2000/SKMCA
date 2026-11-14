@@ -1,0 +1,500 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|e:\\application\\pure health\\mopa\\prod\\skmca\\web_src\\web_app\\js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js\\login.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\report_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js_v1\\report_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\porter_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js_v1\\porter_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\index\\index.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:index\\index.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\break.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\break.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\track\\floorwisetrack.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:track\\floorwisetrack.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\category.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\category.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\changepassword1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js\\changepassword1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\group.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\group.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\reports\\report.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:reports\\report.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\porter.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\porter.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\roles.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\roles.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\planner\\planner.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:planner\\planner.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\track\\floortracking.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:track\\floortracking.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\admin\\bulk.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:admin\\bulk.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\changepassword2.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js\\changepassword2.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\changepassword.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js\\changepassword.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\app_code\\dataaccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:app_code\\dataaccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\reports\\service\\service.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:reports\\service\\service.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\roles.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\roles.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\reports\\report.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:reports\\report.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\index_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js_v1\\index_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\style_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js_v1\\style_v1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\reports\\service\\service.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:reports\\service\\service.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\style.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:js\\style.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\master\\service\\service.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D45AAF56-417B-FEF5-747B-F063997F5719}|E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP|solutionrelative:master\\service\\service.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\DELL\\AppData\\Local\\Temp\\.vsdbgsrc\\0cd21f6266ef1d1102d22a416893dfc28a347cb3acc1e8057297558cc632d03b\\SkinRegistrar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\Login.js",
+              "RelativeDocumentMoniker": "js\\Login.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\Login.js",
+              "RelativeToolTip": "js\\Login.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T14:58:21.639Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Login.aspx",
+              "RelativeDocumentMoniker": "Login.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Login.aspx",
+              "RelativeToolTip": "Login.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T14:57:55.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FloorWiseTrack.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Track\\FloorWiseTrack.aspx",
+              "RelativeDocumentMoniker": "Track\\FloorWiseTrack.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Track\\FloorWiseTrack.aspx",
+              "RelativeToolTip": "Track\\FloorWiseTrack.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T05:02:21.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Bulk.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Admin\\Bulk.aspx",
+              "RelativeDocumentMoniker": "Admin\\Bulk.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Admin\\Bulk.aspx",
+              "RelativeToolTip": "Admin\\Bulk.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T05:02:18.28Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ChangePassword2.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword2.js",
+              "RelativeDocumentMoniker": "js\\ChangePassword2.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword2.js",
+              "RelativeToolTip": "js\\ChangePassword2.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T05:00:16.23Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChangePassword1.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword1.js",
+              "RelativeDocumentMoniker": "js\\ChangePassword1.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword1.js",
+              "RelativeToolTip": "js\\ChangePassword1.js",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAAFwAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T05:00:11.26Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ChangePassword.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword.js",
+              "RelativeDocumentMoniker": "js\\ChangePassword.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\ChangePassword.js",
+              "RelativeToolTip": "js\\ChangePassword.js",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAACwAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T05:00:01.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Category.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Category.aspx",
+              "RelativeDocumentMoniker": "Master\\Category.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Category.aspx",
+              "RelativeToolTip": "Master\\Category.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T04:59:50.878Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Break.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Break.aspx",
+              "RelativeDocumentMoniker": "Master\\Break.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Break.aspx",
+              "RelativeToolTip": "Master\\Break.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T04:59:45.822Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DataAccess.cs",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\App_Code\\DataAccess.cs",
+              "RelativeDocumentMoniker": "App_Code\\DataAccess.cs",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\App_Code\\DataAccess.cs",
+              "RelativeToolTip": "App_Code\\DataAccess.cs",
+              "ViewState": "AgIAANEHAAAAAAAAAAAAAAYIAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T04:37:06.11Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Index\\Index.aspx",
+              "RelativeDocumentMoniker": "Index\\Index.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Index\\Index.aspx",
+              "RelativeToolTip": "Index\\Index.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-10T20:13:59.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Porter.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Porter.aspx",
+              "RelativeDocumentMoniker": "Master\\Porter.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Porter.aspx",
+              "RelativeToolTip": "Master\\Porter.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T03:06:05.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Planner.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Planner\\Planner.aspx",
+              "RelativeDocumentMoniker": "Planner\\Planner.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Planner\\Planner.aspx",
+              "RelativeToolTip": "Planner\\Planner.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-10T20:14:06.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Roles.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Roles.aspx",
+              "RelativeDocumentMoniker": "Master\\Roles.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Roles.aspx",
+              "RelativeToolTip": "Master\\Roles.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-10T22:05:44.296Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Porter_v1.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Porter_v1.js",
+              "RelativeDocumentMoniker": "js_v1\\Porter_v1.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Porter_v1.js",
+              "RelativeToolTip": "js_v1\\Porter_v1.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T03:15:01.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Report_v1.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Report_v1.js",
+              "RelativeDocumentMoniker": "js_v1\\Report_v1.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Report_v1.js",
+              "RelativeToolTip": "js_v1\\Report_v1.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-10T21:34:03.55Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "FloorTracking.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Track\\FloorTracking.aspx",
+              "RelativeDocumentMoniker": "Track\\FloorTracking.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Track\\FloorTracking.aspx",
+              "RelativeToolTip": "Track\\FloorTracking.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T05:02:20.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Group.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Group.aspx",
+              "RelativeDocumentMoniker": "Master\\Group.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Group.aspx",
+              "RelativeToolTip": "Master\\Group.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-11T05:02:54.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Web.config",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-08-10T20:46:17.66Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Service.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Service\\Service.aspx",
+              "RelativeDocumentMoniker": "Reports\\Service\\Service.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Service\\Service.aspx",
+              "RelativeToolTip": "Reports\\Service\\Service.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-10T21:42:05.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Report.aspx",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Report.aspx",
+              "RelativeDocumentMoniker": "Reports\\Report.aspx",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Report.aspx",
+              "RelativeToolTip": "Reports\\Report.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-08-10T20:28:01.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Report.aspx.cs",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Report.aspx.cs",
+              "RelativeDocumentMoniker": "Reports\\Report.aspx.cs",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Report.aspx.cs",
+              "RelativeToolTip": "Reports\\Report.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T01:35:06.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "style.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\style.js",
+              "RelativeDocumentMoniker": "js\\style.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js\\style.js",
+              "RelativeToolTip": "js\\style.js",
+              "ViewState": "AgIAAMUCAAAAAAAAAAAAwPkCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T03:02:30.565Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "style_v1.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\style_v1.js",
+              "RelativeDocumentMoniker": "js_v1\\style_v1.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\style_v1.js",
+              "RelativeToolTip": "js_v1\\style_v1.js",
+              "ViewState": "AgIAAOQCAAAAAAAAAAAAAO8CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T03:06:35.735Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Service.aspx.cs",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Service\\Service.aspx.cs",
+              "RelativeDocumentMoniker": "Master\\Service\\Service.aspx.cs",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Service\\Service.aspx.cs",
+              "RelativeToolTip": "Master\\Service\\Service.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-11T00:20:54.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "SkinRegistrar.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\AppData\\Local\\Temp\\.vsdbgsrc\\0cd21f6266ef1d1102d22a416893dfc28a347cb3acc1e8057297558cc632d03b\\SkinRegistrar.cs",
+              "ToolTip": "C:\\Users\\DELL\\AppData\\Local\\Temp\\.vsdbgsrc\\0cd21f6266ef1d1102d22a416893dfc28a347cb3acc1e8057297558cc632d03b\\SkinRegistrar.cs [Read Only]",
+              "ViewState": "AgIAAG8CAAAAAAAAAAAgwI0CAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T22:34:33.839Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Roles.aspx.cs",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Roles.aspx.cs",
+              "RelativeDocumentMoniker": "Master\\Roles.aspx.cs",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Master\\Roles.aspx.cs",
+              "RelativeToolTip": "Master\\Roles.aspx.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T22:05:44.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Service.aspx.cs",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Service\\Service.aspx.cs",
+              "RelativeDocumentMoniker": "Reports\\Service\\Service.aspx.cs",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\Reports\\Service\\Service.aspx.cs",
+              "RelativeToolTip": "Reports\\Service\\Service.aspx.cs",
+              "ViewState": "AgIAACABAAAAAAAAAAAQwEABAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T21:42:05.573Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Index_v1.js",
+              "DocumentMoniker": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Index_v1.js",
+              "RelativeDocumentMoniker": "js_v1\\Index_v1.js",
+              "ToolTip": "E:\\Application\\PURE HEALTH\\MOPA\\PROD\\SKMCA\\WEB_SRC\\WEB_APP\\js_v1\\Index_v1.js",
+              "RelativeToolTip": "js_v1\\Index_v1.js",
+              "ViewState": "AgIAABwDAAAAAAAAAAAQwD0DAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-11T03:32:26.901Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

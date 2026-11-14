@@ -1,0 +1,50 @@
+<settings>
+  <rtlsip>localhost</rtlsip>
+  <serverport>8550</serverport>
+  <name>admin</name>
+  <identifiedby>admin</identifiedby>
+  <serverip>PC-PRD-PRT-DB1</serverip>
+  <basecatalogTraczo_SKMCA>TRACZO_SKMCA</basecatalogTraczo_SKMCA>
+  <baseid></baseid>
+  <baseidentifiedby></baseidentifiedby>
+  <TimerInterval>800</TimerInterval>
+  <AssignInterval>1000</AssignInterval>
+  <AlertInterval>2000</AlertInterval>
+  <MailInterval>2000</MailInterval>
+  <MessageInterval>100</MessageInterval>
+  <BatInterval>10000</BatInterval>
+  <ClusterInterval>30000</ClusterInterval>
+
+  <LDAPInterval>900000</LDAPInterval>
+
+  <LServer>10.128.235.33</LServer>
+  <LPort>389</LPort>
+  <LBindAccount>CN=traczo,CN=Users,DC=skmca,DC=ae</LBindAccount>
+  <LBindPassword>21-Nov-2025!</LBindPassword>
+  <LGroup>CN=Domain Users</LGroup>
+  <LGroupName>CN=Domain Users,CN=Users,DC=skmca,DC=ae</LGroupName>
+  <LMemberAttribute>member</LMemberAttribute>
+  <LrangeLow>0</LrangeLow>
+  <LrangeStep>1500</LrangeStep>
+
+  <DynamicInterval1>2000</DynamicInterval1>
+  <DynamicInterval2>2000</DynamicInterval2>
+  <DynamicInterval3>2000</DynamicInterval3>
+
+  <P3rformInterval>3000</P3rformInterval>
+  <EscalationInterval>3000</EscalationInterval>
+  <P3rformURL></P3rformURL>
+  <P3rformUser>TRACZO_WS</P3rformUser>
+  <P3rformPwd>getin010</P3rformPwd>
+
+  <DiffM>0</DiffM>
+  <DiffS>30</DiffS>
+  <EDiffM>0</EDiffM>
+  <EDiffS>3</EDiffS>
+  <OutSide>60000</OutSide>
+
+  <MapIDsTraczo_SKMCA>
+
+  </MapIDsTraczo_SKMCA>
+
+</settings>
