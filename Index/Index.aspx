@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../css/style.css" />
     <link href="../css/pager.css" rel="stylesheet" />
     <link href="../css/changepwd.css" rel="stylesheet" />
-    <link href="../css/ajax.min.css" rel="stylesheet" />
+    <link href="../css/ajax.min.css" rel="stylesheet" /> 
 
     <script src="../js/jquery-3.6.4.min.js" type="text/javascript"></script>
 

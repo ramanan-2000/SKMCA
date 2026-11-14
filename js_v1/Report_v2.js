@@ -193,12 +193,12 @@ function DeptBindChart(msg) {
             '<div style="flex:1;padding:12px 16px;text-align:left;border-right:1px solid #fff;">DEPARTMENT</div>' +
             '<div style="width:150px;padding:12px 16px;text-align:center;">TOTAL</div>' +
             '</div>' +
-            '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:30px;text-align:center;">' +
-            '<img src="../images/priority.png" alt="No data" style="width:56px;height:56px;opacity:.6;margin-bottom:16px;" />' +
+            '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;padding:30px;text-align:center;">' +
             '<div style="font-size:20px;font-weight:bold;color:#757575;margin-bottom:8px;">No Department Data Found</div>' +
             '<div style="font-size:14px;color:#9e9e9e;">No tasks were found for the selected date range, department or building.<br/>Try changing the filters and search again.</div>' +
             '</div>' +
             '</div>';
+
         $('#' + RenderAt).html(emptyHtml);
         return;
     }
