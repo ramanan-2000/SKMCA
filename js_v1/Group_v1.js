@@ -246,7 +246,8 @@ function setNewTask() {
 
 
 function LoadTasks() {
-    var FinalUrl = hurl + "Service/Service.aspx?Process=LOCATIONGROUP&Mode=GET";
+    var searchVal = encodeURIComponent($('#TextSearch').val() || '');
+    var FinalUrl = hurl + "Service/Service.aspx?Process=LOCATIONGROUP&Mode=GET&GROUPNAME=" + searchVal;
     $.ajax({
         url: FinalUrl,
         type: 'POST',

@@ -195,7 +195,7 @@ function LoadPorters() {
                 '</div></div><div class="row align-items-center mb-4"><div class="col-md-4"><label>Image</label></div><div class="col-md-8"><input type="file" class="form-control" id="filePorterNew" ></div></div>'
 
                 + ' <div class="row align-items-center mb-4"> <div class="col-md-4"><label>User ID</label></div><div class="col-md-8"><textarea  maxlength="50" name="txtUserIDNew" rows="1" class="form-control" placeholder="User ID" id="txtUserIDNew"></textarea></div></div>'
-                + '  <div class="row align-items-center mb-4">  <div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPasswordNew" type="password" class="form-control" placeholder="Password" id="txtPasswordNew"  placeholder="Password" value=""> </div></div>'
+                + '  <div class="row align-items-center mb-4">  <div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPasswordNew" type="password" autocomplete="new-password" class="form-control" placeholder="Password" id="txtPasswordNew"  placeholder="Password" value=""> </div></div>'
                 + '  <div class="row align-items-center mb-4">  <div class="col-md-4"><label>Group</label></div><div class="col-md-8" id="container_GroupNameNew"> </div></div>'
 
                 + '<fieldset class="mb-4"><div class="row align-items-center"><div class="col-md-4"><label>Gender</label></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkFemaleNew\',\'chkMaleNew\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/CNoCheck.png" style="width:25px;margin-top:20px;" id="chkFemaleNew"></div><div class="col-md-6"><img src="../images/Female.png" style="width:70px"></div></div></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkMaleNew\',\'chkFemaleNew\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/CNoCheck.png" style="width:25px;margin-top:20px;" id="chkMaleNew"></div><div class="col-md-6"><img src="../images/Male.png" style="width:70px"></div></div></div></div></fieldset>'
@@ -255,7 +255,7 @@ function LoadPorters() {
                             '<img src="../images/pencil.png">Edit</a></div></div></div><div class="card card-bottom"><form><div class="row align-items-center mb-4"><div class="col-md-4"><label>Porter Name</label></div><div class="col-md-8"><textarea  maxlength="50" name="txtPorter' + PorterID + '" rows="1" class="form-control" placeholder="Category" id="txtPorter' + PorterID + '"> ' + USERNAME + ' </textarea>' +
                             '</div></div><div class="row align-items-center mb-4"><div class="col-md-4"><label>Image</label></div><div class="col-md-8"><img src="' + IMAGE + '"><input type="file" class="form-control" id="filePorter' + PorterID + '" ></div></div>'
                             + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>User ID</label></div><div class="col-md-8"><textarea  maxlength="50" name="txtUserID' + PorterID + '" rows="1" class="form-control" placeholder="User ID" id="txtUserID' + PorterID + '"> ' + USERID + ' </textarea></div></div>'
-                            + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPassword' + PorterID + '" type="password" class="form-control" placeholder="Password" id="txtPassword' + PorterID + '" value="' + PASSWORD + '"> </div></div>'
+                            + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPassword' + PorterID + '" type="password" autocomplete="new-password" class="form-control" placeholder="Password" id="txtPassword' + PorterID + '" value="' + PASSWORD + '"> </div></div>'
                             + '  <div class="row align-items-center mb-4">  <div class="col-md-4"><label>Group</label></div><div class="col-md-8" id="container_GroupName' + PorterID + '"> </div></div>'
 
                             + '<fieldset class="mb-4"><div class="row align-items-center"><div class="col-md-4"><label>Gender</label></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkFemale' + PorterID + '\',\'chkMale' + PorterID + '\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/' + ((GENDER.toUpperCase() == "FEMALE") ? "CCheck" : "CNoCheck") + '.png" style="width:25px;margin-top:20px;" id="chkFemale' + PorterID + '"></div><div class="col-md-6"><img src="../images/Female.png" style="width:70px"></div></div></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkMale' + PorterID + '\',\'chkFemale' + PorterID + '\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/' + ((GENDER.toUpperCase() == "MALE") ? "CCheck" : "CNoCheck") + '.png" style="width:25px;margin-top:20px;" id="chkMale' + PorterID + '"></div><div class="col-md-6"><img src="../images/Male.png" style="width:70px"></div></div></div></div></fieldset>'
@@ -265,14 +265,14 @@ function LoadPorters() {
                             + '<div class="col-md-6"><div class="row align-items-center"><div class="col-md-2 text-end"><img src="../images/' + IsMUSFAUT + '.png" onclick="chkGender(\'chkHaywood' + PorterID + '\',\'chkRoyalStoke' + PorterID + '\');" width="30px" id="chkHaywood' + PorterID + '" class="MultiPorter" style="margin-top:12px;"></div><div class="col-md-10"><label style="margin: 0; padding-left: 8px;">MUSFAUT</label></div></div></div>'
                             + '</div>'
 
-                            + '<div class="mb-4 d-flex justify-content-end"><div class="col-md-3" > <div class="row"><div class="col-md-4"> <img src="../images/' + ((IsChecked == "1") ? "CCheck" : "CNoCheck") + '.png" onclick="changeCheck(this);" width="30px" id="chkActive' + PorterID + '" class="MultiPorter" ></div> <div class="col-md-8"> <label style="margin-top: 22px;margin-left: 0px;">IS ACTIVE</label> </div></div></div><button type="button" class="btn btn-outline cancel-edit me-3"><img src="../images/multiply.svg">Cancel</button><button type="button" class="btn btn-secondary" onclick="UpdatePorterValues(' + "'" + PorterID + "'" + ')"><img src="../images/envelope.png">Submit</button></div></form> </div></div> ';
+                            + '<div class="mb-4 d-flex justify-content-end"><div class="col-md-3" > <div class="row"><div class="col-md-4"> <img src="../images/' + ((IsChecked == "1") ? "CCheck" : "CNoCheck") + '.png" onclick="changeCheck(this);" width="30px" id="chkActive' + PorterID + '" class="MultiPorter" ></div> <div class="col-md-8"> <label style="margin-top: 22px;margin-left: 0px;">IS ACTIVE</label> </div></div></div><button type="button" class="btn btn-outline cancel-edit me-3"><img src="../images/multiply.svg">Cancel</button><button type="button" class="btn btn-secondary me-3" onclick="UpdatePorterValues(' + "'" + PorterID + "'" + ')"><img src="../images/envelope.png">Submit</button><button type="button" class="btn btn-danger btn-delete-custom" onclick="DeletePorter(' + "'" + PorterID + "'" + ')"><img src="../images/delete.png">Delete</button></div></form> </div></div> ';
                     }
                     else {
                         tblContent += '  <div class="category-master-item mb-4"><div class="card card-top" > <div class="category-master-item-title"><img src="' + IMAGE + '"><h5>' + USERNAME + ' </h5></div><div class="category-master-item-title"><h6 style="margin: 0px;padding: 10px;color: white;background-color: ' + BGColorGroup + ';">' + GROUPNAME + '</h6></div><div><div class="edit-link"   onclick="LoadPorterGroup(' + "'container_GroupName" + PorterID + "'" + ',' + "'search_GroupName" + PorterID + "','" + GROUPID + "'" + '); return false;"><a href="javascript:void(0)" class="edit-category btn btn-tertiary d-flex justify-content-center"> ' +
                             '<img src="../images/pencil.png">Edit</a></div></div></div><div class="card card-bottom"><form><div class="row align-items-center mb-4"><div class="col-md-4"><label>Porter Name</label></div><div class="col-md-8"><textarea  maxlength="50" name="txtPorter' + PorterID + '" rows="1" class="form-control" placeholder="Category" id="txtPorter' + PorterID + '"> ' + USERNAME + ' </textarea>' +
                             '</div></div><div class="row align-items-center mb-4"><div class="col-md-4"><label>Image</label></div><div class="col-md-8"><img src="' + IMAGE + '"><input type="file" class="form-control" id="filePorter' + PorterID + '" ></div></div>'
                             + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>User ID</label></div><div class="col-md-8"><textarea  maxlength="50" name="txtUserID' + PorterID + '" rows="1" class="form-control" placeholder="User ID" id="txtUserID' + PorterID + '"> ' + USERID + ' </textarea></div></div>'
-                            + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPassword' + PorterID + '" type="password" class="form-control" placeholder="Password" id="txtPassword' + PorterID + '" value="' + PASSWORD + '"> </div></div>'
+                            + '<div class="row align-items-center mb-4"><div class="col-md-4"><label>Password</label></div><div class="col-md-8"><input name="txtPassword' + PorterID + '" type="password" autocomplete="new-password" class="form-control" placeholder="Password" id="txtPassword' + PorterID + '" value="' + PASSWORD + '"> </div></div>'
                             + '  <div class="row align-items-center mb-4">  <div class="col-md-4"><label>Group</label></div><div class="col-md-8" id="container_GroupName' + PorterID + '"> </div></div>'
 
                             + '<fieldset class="mb-4"><div class="row align-items-center"><div class="col-md-4"><label>Gender</label></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkFemale' + PorterID + '\',\'chkMale' + PorterID + '\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/' + ((GENDER.toUpperCase() == "FEMALE") ? "CCheck" : "CNoCheck") + '.png" style="width:25px;margin-top:20px;" id="chkFemale' + PorterID + '"></div><div class="col-md-6"><img src="../images/Female.png" style="width:70px"></div></div></div><div class="col-md-4" style="cursor:pointer;" onclick="chkGender(\'chkMale' + PorterID + '\',\'chkFemale' + PorterID + '\'); return false;"><div class="row"><div class="col-md-3"><img src="../images/' + ((GENDER.toUpperCase() == "MALE") ? "CCheck" : "CNoCheck") + '.png" style="width:25px;margin-top:20px;" id="chkMale' + PorterID + '"></div><div class="col-md-6"><img src="../images/Male.png" style="width:70px"></div></div></div></div></fieldset>'
@@ -282,7 +282,7 @@ function LoadPorters() {
                             + '<div class="col-md-6"><div class="row align-items-center"><div class="col-md-2 text-end"><img src="../images/' + IsMUSFAUT + '.png" onclick="chkGender(\'chkHaywood' + PorterID + '\',\'chkRoyalStoke' + PorterID + '\');" width="30px" id="chkHaywood' + PorterID + '" class="MultiPorter" style="margin-top:12px;"></div><div class="col-md-10"><label style="margin: 0; padding-left: 8px;">MUSFAUT</label></div></div></div>'
                             + '</div>'
 
-                            + '<div class="mb-4 d-flex justify-content-end"><div class="col-md-3" > <div class="row"><div class="col-md-4"> <img src="../images/' + ((IsChecked == "1") ? "CCheck" : "CNoCheck") + '.png" onclick="changeCheck(this);" width="30px" id="chkActive' + PorterID + '" class="MultiPorter" ></div> <div class="col-md-8"> <label style="margin-top: 22px;margin-left: 0px;">IS ACTIVE</label> </div></div></div><button type="button" class="btn btn-outline cancel-edit me-3"><img src="../images/multiply.svg">Cancel</button><button type="button" class="btn btn-secondary" onclick="UpdatePorterValues(' + "'" + PorterID + "'" + ')"><img src="../images/envelope.png">Submit</button></div></form> </div></div> ';
+                            + '<div class="mb-4 d-flex justify-content-end"><div class="col-md-3" > <div class="row"><div class="col-md-4"> <img src="../images/' + ((IsChecked == "1") ? "CCheck" : "CNoCheck") + '.png" onclick="changeCheck(this);" width="30px" id="chkActive' + PorterID + '" class="MultiPorter" ></div> <div class="col-md-8"> <label style="margin-top: 22px;margin-left: 0px;">IS ACTIVE</label> </div></div></div><button type="button" class="btn btn-outline cancel-edit me-3"><img src="../images/multiply.svg">Cancel</button><button type="button" class="btn btn-secondary me-3" onclick="UpdatePorterValues(' + "'" + PorterID + "'" + ')"><img src="../images/envelope.png">Submit</button><button type="button" class="btn btn-danger btn-delete-custom" onclick="DeletePorter(' + "'" + PorterID + "'" + ')"><img src="../images/delete.png">Delete</button></div></form> </div></div> ';
                     }
                     Count += 1;
 
@@ -301,7 +301,82 @@ function LoadPorters() {
 }
 
 
+function DeletePorter(porterId) {
+    if (!confirm("Are you sure you want to delete this porter?")) {
+        return;
+    }
 
+    var IsHeavySrc = $('#chkIsheavy' + porterId).attr('src'),
+        IsPharmacySrc = $('#chkPharmacy' + porterId).attr('src'),
+        IsBProductSrc = $('#chkBProduct' + porterId).attr('src'),
+        IsMedicalGasesSrc = $('#chkMedicalGases' + porterId).attr('src'),
+        IsHaywoodSrc = $('#chkHaywood' + porterId).attr('src'),
+        IsRoyalSrc = $('#chkRoyalStoke' + porterId).attr('src'),
+        IsWasteSrc = $('#chkWaste' + porterId).attr('src'),
+        IsSupervisorSrc = $('#chkSupervisor' + porterId).attr('src'),
+        IsMaleSrc = $('#chkMale' + porterId).attr('src'),
+        IsFemaleSrc = $('#chkFemale' + porterId).attr('src'),
+        PorterGroup = $('#search_GroupName' + porterId).val() || '0';
+
+    var PorterName = ($('#txtPorter' + porterId).val() || '').trim(),
+        UserID = ($('#txtUserID' + porterId).val() || '').trim(),
+        Password = $('#txtPassword' + porterId).val() || '',
+        IsHeavy = ((IsHeavySrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsActive = '2',
+        IsPharmacy = ((IsPharmacySrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsBloodProduct = ((IsBProductSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsMedicalgas = ((IsMedicalGasesSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsWaste = ((IsWasteSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsRoyalStoke = ((IsRoyalSrc && IsRoyalSrc.indexOf('CCheck') > -1) ? '1' : '0'),
+        IsHaywood = ((IsHaywoodSrc && IsHaywoodSrc.indexOf('CCheck') > -1) ? '4' : '0'),
+        IsSupervisor = ((IsSupervisorSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsLightTask = ((IsMaleSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsSpecimen = ((IsFemaleSrc == '../images/CNoCheck.png') ? '0' : '1'),
+        IsDeseasedPatient = PorterGroup;
+
+    $('.loaderElement').css("display", "inline-block");
+
+    $.ajax({
+        async: true,
+        url: hurl + 'Service/Service.aspx?Process=UPDATEPORTER'
+            + '&PORTERNAME=' + encodeURIComponent(Encrypt(PorterName))
+            + '&ID=' + encodeURIComponent(Encrypt(porterId))
+            + '&USERID=' + encodeURIComponent(Encrypt(UserID))
+            + '&PASSWORD=' + encodeURIComponent(Encrypt(Password))
+            + '&HEAVY=' + encodeURIComponent(Encrypt(IsHeavy))
+            + '&ISACTIVE=' + encodeURIComponent(Encrypt(IsActive))
+            + '&PHARMACY=' + encodeURIComponent(Encrypt(IsPharmacy))
+            + '&BLOODPRODUCT=' + encodeURIComponent(Encrypt(IsBloodProduct))
+            + '&MEDICALGAS=' + encodeURIComponent(Encrypt(IsMedicalgas))
+            + '&WASTE=' + encodeURIComponent(Encrypt(IsWaste))
+            + '&SUPERVISOR=' + encodeURIComponent(Encrypt(IsSupervisor))
+            + '&HAYWOOD=' + encodeURIComponent(Encrypt(IsHaywood))
+            + '&ROYALSTOKE=' + encodeURIComponent(Encrypt(IsRoyalStoke))
+            + '&SPECIMEN=' + encodeURIComponent(Encrypt(IsSpecimen))
+            + '&LIGHTTASK=' + encodeURIComponent(Encrypt(IsLightTask))
+            + '&DESEASEDPATIENT=' + encodeURIComponent(Encrypt(IsDeseasedPatient)),
+        type: 'POST',
+        data: 'pData',
+        dataType: 'json',
+        success: function (data) {
+            if (data && data.length > 0 && data[0].RESULT && data[0].RESULT.split("_")[0] === 'TRUE') {
+                LoadPorters();
+                ShowModalPopUp('modalSuccess');
+            } else {
+                ShowModalPopUp('modalAlert');
+            }
+            setTimeout(function () {
+                $('.loaderElement').css("display", "none");
+                HideModalPopUp('modalSuccess');
+                HideModalPopUp('modalAlert');
+            }, 1000);
+        },
+        error: function () {
+            $('.loaderElement').css("display", "none");
+            ShowModalPopUp('modalAlert');
+        }
+    });
+}
 function loadLocations() {
     var FinalUrl = hurl + "Service/Service.aspx?Process=GETPORTERS";
     $.ajax({

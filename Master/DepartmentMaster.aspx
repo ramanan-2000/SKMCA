@@ -44,7 +44,6 @@
             $(document).ready(function () {
 
                 InitChangePassword();
-                $('#ddlBuilding').SumoSelect();
                 txtDepartment = $('#txtDepartmentName');
 
                 RadComboPorter = $('#RadComboPorter');
@@ -288,10 +287,8 @@
 
                                 <div class="search-wrap shadow w-100">
                                     <div class="search-box">
-                                        <form>
-                                            <input type="search" class="form-control">
-                                            <input type="submit" value="Search" class="search-submit">
-                                        </form>
+                                        <input type="search" maxlength="30" autocomplete="off" id="TextSearch" class="form-control">
+                                        <input type="submit" value="Search" class="search-submit" onclick="LoadTasks(); return false;">
                                     </div>
                                 </div>
                             </div>
@@ -338,7 +335,7 @@
                                                     <td>Current Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtCurPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtCurPassword" runat="server" autocomplete="new-password" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCurrent" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -349,7 +346,7 @@
                                                     <td>New Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtPassword" runat="server" autocomplete="new-password" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -360,7 +357,7 @@
                                                     <td>Confirm Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtConfirmPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtConfirmPassword" runat="server" autocomplete="new-password" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -441,7 +438,29 @@
                                             </div>
                                             <form id="formRequest">
                                                 <div class="row">
-
+                                                    <div class="col-md-6">
+                                                        <div class="mb-3">
+                                                            <div class="form-group">
+                                                                <label>Building Name</label>
+                                                                <div id="containerBuilding" style="width: 70%;">
+                                                                    <input type="hidden" id="selBuildingNo" value="1" />
+                                                                    <table style="border: 2px solid #E3F2FD; background-color: #2870ff; color: white !important; font-weight: bold; border-radius: 8px; height: 50px; width: 100%;">
+                                                                        <tr>
+                                                                            <td style="padding-left: 15px; vertical-align: middle;">
+                                                                                <label id="lblBuildingName" style="color: white !important; font-weight: bold; font-size: 16px; margin: 0;">SKMC</label>
+                                                                            </td>
+                                                                            <td style="padding-left: 10px; padding-right: 15px; vertical-align: middle; text-align: right;">
+                                                                                <label class="switch" style="margin: 0; display: block;">
+                                                                                    <input type="checkbox" id="chkBuildingToggle" onchange="onBuildingToggleChange()">
+                                                                                    <span class="slider1 round"></span>
+                                                                                </label>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                     <div class="col-md-12">
                                                         <div class="mb-3">
                                                             <label>Department Name</label>
@@ -463,15 +482,7 @@
 
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label>Building</label>
-                                                            <select id="ddlBuilding" class="form-control">
-                                                                <option value="SKMC" selected>SKMC</option>
-                                                                <option value="MASFOUT">MASFOUT</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
+
 
                                                 </div>
 

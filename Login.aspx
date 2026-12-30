@@ -14,6 +14,7 @@
     <script src="js/jquery-3.6.4.min.js"></script>
 
     <script language="javascript" type="text/javascript">
+
         var ServiceURL = '<%=ConfigurationManager.AppSettings["HTTP"].ToString() %>' + '://' + '<%=ConfigurationManager.AppSettings["EPEServer"].ToString() %>' + ':' + '<%=ConfigurationManager.AppSettings["AppPort"].ToString() %>' + "/Login/Service/",
             CryptoKey = '<%=ConfigurationManager.AppSettings["CryptoKey"].ToString() %>',
             ConProtocol = '<%=ConfigurationManager.AppSettings["HTTP"].ToString() %>',

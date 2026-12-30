@@ -159,8 +159,6 @@
         .addTask .form-wrap {
             max-width: 580px !important;
         }
-
-     
     </style>
 </head>
 <body>
@@ -289,10 +287,8 @@
 
                                 <div class="search-wrap shadow w-100">
                                     <div class="search-box">
-                                        <form>
-                                            <input type="search" class="form-control">
-                                            <input type="submit" value="Search" class="search-submit">
-                                        </form>
+                                        <input type="search" maxlength="30" autocomplete="off" id="TextSearch" class="form-control">
+                                        <input type="submit" value="Search" class="search-submit" onclick="LoadTasks(); return false;">
                                     </div>
                                 </div>
                             </div>
@@ -339,7 +335,7 @@
                                                     <td>Current Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtCurPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtCurPassword" autocomplete="new-password" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCurrent" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -350,7 +346,7 @@
                                                     <td>New Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtPassword" autocomplete="new-password" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -361,7 +357,7 @@
                                                     <td>Confirm Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtConfirmPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtConfirmPassword" autocomplete="new-password" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"

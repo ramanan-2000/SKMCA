@@ -22,13 +22,17 @@ public partial class RequestNew_Service_ServiceAddTask : System.Web.UI.Page
     }
     public DataSet GetPendingTasks()
     {
-        string PorterID = string.IsNullOrEmpty(Request.QueryString["PORTERID"]) ? "" : Request.QueryString["PORTERID"].ToString();
+        string PorterID = string.IsNullOrEmpty(Request.QueryString["PORTERID"]) ? "" : Request.QueryString["PORTERID"].ToString(),
+            SubPorterID = string.IsNullOrEmpty(Request.QueryString["SUBPORTERID"]) ? "" : Request.QueryString["SUBPORTERID"].ToString(),
+           MultiPorter = Request.QueryString["MULTIPORTER"] == "1" ? "1" : "0";
 
         DataSet dt = new DataSet();
         SqlConnection Con = new SqlConnection(ConfigurationManager.ConnectionStrings["cineConn"].ToString());
         SqlCommand cmd = new SqlCommand("SP_PENDINGTASK_ADDTASKS", Con);
         cmd.CommandTimeout = 1000;
         cmd.Parameters.AddWithValue("@PORTERID", PorterID);
+        cmd.Parameters.AddWithValue("@SUBPORTERID", SubPorterID);
+        cmd.Parameters.AddWithValue("@MULTIPORTER", MultiPorter);
         SqlDataAdapter adpt = new SqlDataAdapter(cmd);
         cmd.CommandType = CommandType.StoredProcedure;
         try
@@ -49,21 +53,34 @@ public partial class RequestNew_Service_ServiceAddTask : System.Web.UI.Page
         return dt;
 
     }
+
     public DataSet AddTasks()
     {
         string PorterID = string.IsNullOrEmpty(Request.QueryString["PORTERID"]) ? "" : Request.QueryString["PORTERID"].ToString(),
+               SubPorterID = string.IsNullOrEmpty(Request.QueryString["SUBPORTERID"]) ? "" : Request.QueryString["SUBPORTERID"].ToString(),
                RequestIDs = string.IsNullOrEmpty(Request.QueryString["REQUESTIDS"]) ? "" : Request.QueryString["REQUESTIDS"].ToString(),
                UserID = string.IsNullOrEmpty(Request.QueryString["USERID"]) ? "" : Request.QueryString["USERID"].ToString();
+
+        int MultiPorter = 0;
+        int.TryParse(Request.QueryString["MULTIPORTER"], out MultiPorter);
+
+        if (MultiPorter != 1)
+            MultiPorter = 0;
 
         DataSet dt = new DataSet();
         SqlConnection Con = new SqlConnection(ConfigurationManager.ConnectionStrings["cineConn"].ToString());
         SqlCommand cmd = new SqlCommand("SP_ADDTASKS", Con);
         cmd.CommandTimeout = 1000;
+
         cmd.Parameters.AddWithValue("@PORTERID", PorterID);
+        cmd.Parameters.AddWithValue("@SUBPORTERID", SubPorterID);
         cmd.Parameters.AddWithValue("@REQUESTIDS", RequestIDs);
         cmd.Parameters.AddWithValue("@USERID", UserID);
+        cmd.Parameters.AddWithValue("@MULTIPORTER", MultiPorter);
+
         SqlDataAdapter adpt = new SqlDataAdapter(cmd);
         cmd.CommandType = CommandType.StoredProcedure;
+
         try
         {
             Con.Open();
@@ -72,16 +89,16 @@ public partial class RequestNew_Service_ServiceAddTask : System.Web.UI.Page
         catch (Exception ex)
         {
             DataAccess.InsertError(ex.Message.ToString(), "SP_ADDTASKS");
-
         }
         finally
         {
             if (Con.State == ConnectionState.Open)
                 Con.Close();
         }
-        return dt;
 
+        return dt;
     }
+
 
 
     private DataTable generate()

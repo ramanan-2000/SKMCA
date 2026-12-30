@@ -70,11 +70,20 @@ function DeleteClear(data, prs) {
 
 }
 
+function onBuildingToggleChange() {
+    var isChecked = $('#chkBuildingToggle').prop('checked');
+    var selectedBuilding = isChecked ? 'MASFOUT' : 'SKMC';
+
+    $('#selBuildingNo').val(isChecked ? '2' : '1');
+    $('#lblBuildingName').text(selectedBuilding);
+}
+
 function submitRequest() {
     var IsEdit = ((document.getElementById('HFERID').value).length > 0);
     var deptName = $("#txtDepartmentName").val();
-    var buildingName = $("#ddlBuilding").val();
-    var locationIds = getListdata(RadLstAddedLoc.get_items()); // Get locations from the right panel
+    var isChecked = $('#chkBuildingToggle').prop('checked');
+    var buildingName = isChecked ? 'MASFOUT' : 'SKMC'; 
+    var locationIds = getListdata(RadLstAddedLoc.get_items()); 
 
     if (deptName == '') {
         $("#txtDepartmentName").focus();
@@ -200,10 +209,9 @@ function setNewTask() {
     ClearDefGroup();
     ClearEdit();
     txtDepartment.val('');
-    $("#ddlBuilding").val('SKMC');
-    if ($('#ddlBuilding')[0].sumo) {
-        $('#ddlBuilding')[0].sumo.reload();
-    }
+    $('#chkBuildingToggle').prop('checked', false);
+    $('#selBuildingNo').val('1');
+    $('#lblBuildingName').text('SKMC');
     clearLoctionPorter();
 }
 
@@ -217,7 +225,8 @@ function setNewTask() {
 
 
 function LoadTasks() {
-    var FinalUrl = hurl + "Service/Service.aspx?Process=DEPARTMENTGROUP&Mode=GET";
+    var searchVal = encodeURIComponent($('#TextSearch').val() || '');
+    var FinalUrl = hurl + "Service/Service.aspx?Process=DEPARTMENTGROUP&Mode=GET&DEPARTMENTNAME=" + searchVal;
     $.ajax({
         url: FinalUrl,
         type: 'POST',
@@ -339,10 +348,10 @@ function setEditTask(DPId, DPName, DPBuilding) {
 
     document.getElementById('HFERID').value = DPId;
     txtDepartment.val(DPName);
-    $("#ddlBuilding").val(DPBuilding);
-    if ($('#ddlBuilding')[0].sumo) {
-        $('#ddlBuilding')[0].sumo.reload();
-    }
+    var isMasfout = (DPBuilding && DPBuilding.toUpperCase() === 'MASFOUT');
+    $('#chkBuildingToggle').prop('checked', isMasfout);
+    $('#selBuildingNo').val(isMasfout ? '2' : '1');
+    $('#lblBuildingName').text(isMasfout ? 'MASFOUT' : 'SKMC');
     $("#TaskHeader").html('Department Group - ' + DPName);
     $("#divEditRemarks").css("display", 'block');
 

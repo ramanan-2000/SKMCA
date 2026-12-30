@@ -103,6 +103,9 @@ public partial class Service : System.Web.UI.Page
             case "SETBUILDING":
                 data = SetBuilding();
                 break;
+            case "GETPORTERAUDIT":
+                data = GetPorterAudit();
+                break;
         }
 
 
@@ -156,6 +159,20 @@ public partial class Service : System.Web.UI.Page
             return val;
 
         return 0;
+    }
+    private DataSet GetPorterAudit()
+    {
+        string From = ((!string.IsNullOrEmpty(Request.QueryString["From"])) ? Request.QueryString["From"].ToString() : ""),
+               To = ((!string.IsNullOrEmpty(Request.QueryString["To"])) ? Request.QueryString["To"].ToString() : ""),
+               PageIndex = ((!string.IsNullOrEmpty(Request.QueryString["PageIndex"])) ? Request.QueryString["PageIndex"].ToString() : "0"),
+               PageSize = ((!string.IsNullOrEmpty(Request.QueryString["PageSize"])) ? Request.QueryString["PageSize"].ToString() : "15"),
+               Search = ((!string.IsNullOrEmpty(Request.QueryString["Search"])) ? Request.QueryString["Search"].ToString() : "");
+        int buildingNo = GetBuildingNo();
+        DataTable dt = DataAccess.GetPorterAuditData(From, To, PageIndex, PageSize, Search, buildingNo);
+
+        DataSet ds = new DataSet();
+        ds.Tables.Add(dt);
+        return ds;
     }
     public DataSet PresetOperations()
     {

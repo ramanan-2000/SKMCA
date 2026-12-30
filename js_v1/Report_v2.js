@@ -1,4 +1,4 @@
-﻿var ReportOption = ["Report1", "Report2", "Report3", "Report4", "Report5", "Report6", "Report7", "Report8", "Report9"], CatInnerOption = ["Option1", "Option2", "Option3", "Option4", "Option5"], TimeInnerOption = ["TOption1", "TOption2", "TOption3"],
+﻿var ReportOption = ["Report1", "Report2", "Report3", "Report4", "Report5", "Report6", "Report7", "Report8", "Report9","Report10"], CatInnerOption = ["Option1", "Option2", "Option3", "Option4", "Option5"], TimeInnerOption = ["TOption1", "TOption2", "TOption3"],
     PorterInnerOption = ["POption1", "POption2", "POption3", "POption4"], ORInnerOption = ["OROption1", "OROption2"];
 function selectReport(Opt, PageFrom) {
     var InnerArray = ReportOption;
@@ -10,6 +10,11 @@ function selectReport(Opt, PageFrom) {
     $('#tdGridPorter').hide();
     $('#tdDatewise').hide();
     $('#tdExport').hide();
+
+    $('#tdPorterAudit').hide();
+    $('#divPorterAuditSearch').hide();
+    $('#tdPorterAuditExport').hide();
+
     $('#ChartDept').css('display', 'table-row');
     $('#colSearchFilters').hide();
     $('#divselRequestStatus').hide();
@@ -99,6 +104,22 @@ function selectReport(Opt, PageFrom) {
                 $('#BBtnSearch').closest('.col-md-1').addClass('report3-shift-up');
                 $('#tdDeptExport').css('display', 'inline-block');
             }
+            else if (Opt == "Report10") {
+                // Hide charts and other grids
+                $('#ChartDept').hide();
+                $('#divChartType').hide();
+                $('#tdGridPorter').hide();
+                $('#tdKPIReport').hide();
+                $('#tdDatewise').hide();
+
+                // Show Porter Audit specific elements
+                $('#tdPorterAudit').css('display', 'table-row');
+                $('#divPorterAuditSearch').css('display', 'block');
+                $('#tdPorterAuditExport').css('display', 'inline-block');
+
+                // Ensure date filter remains visible for the audit report
+                $('#DateFilter').css('display', 'flex');
+            }
         }
         else {
             $('#' + value).removeClass('SelectReqIcon');
@@ -106,6 +127,160 @@ function selectReport(Opt, PageFrom) {
     });
     GetReport();
 }
+
+var pageIndexPorterAudit = 0;
+var pageSizePorterAudit = 15;
+var porterAuditTimer = null;
+
+function BindPorterAuditGrid() {
+    var Sfrom = document.getElementById("txtfromdate");
+    var Sto = document.getElementById("txttodate");
+    var SearchText = document.getElementById("txtPorterAuditSearch").value;
+    var BuildingNo = $('#selBuildingNo').val() || '1';
+    if (Sfrom.value.length == 0) { Sfrom.focus(); return false; }
+    if (Sto.value.length == 0) { Sto.focus(); return false; }
+    if (new Date(Sfrom.value) > new Date(Sto.value)) { Sto.focus(); return false; }
+
+    $('.loaderElement').css("display", "inline-block");
+
+    var PFrom = Sfrom.value + "T00:00";
+    var PTo = Sto.value + "T23:59";
+    var FinalUrl = ReportUrl + "PROCESS=GETPORTERAUDIT&From=" + convertDate(PFrom) + "&To=" + convertDate(PTo) + "&PageIndex=" + pageIndexPorterAudit + "&PageSize=" + pageSizePorterAudit + "&Search=" + encodeURIComponent(SearchText) + "&Buildingno=" + BuildingNo;
+
+    $.ajax({
+        url: FinalUrl,
+        type: 'POST',
+        data: 'pData',
+        dataType: 'json',
+        success: function (data) {
+            var grid = $find(PorterAuditGridID);
+            if (typeof (grid) != 'undefined' && grid != null) {
+                var tableView = grid.get_masterTableView();
+
+                if (data.length > 0 && data[0].VIC) {
+                    tableView.set_virtualItemCount(data[0].VIC);
+                    $('#spanPorterAuditCount').html(data[0].VIC);
+                } else {
+                    $('#spanPorterAuditCount').html('0');
+                }
+
+                if (pageIndexPorterAudit == '0')
+                    tableView.set_currentPageIndex(pageIndexPorterAudit);
+
+                tableView.set_dataSource(data);
+                tableView.dataBind();
+            }
+
+            setTimeout(function () {
+                $('.loaderElement').css("display", "none");
+                HideModalPopUp('ModalLoading');
+            }, 800);
+        },
+        error: function (msg) {
+            $('.loaderElement').css("display", "none");
+        }
+    });
+}
+
+function GridPorterAudit_Command(sender, args) {
+    args.set_cancel(true);
+    pageIndexPorterAudit = parseInt(sender.get_masterTableView().get_currentPageIndex());
+    pageSizePorterAudit = sender.get_masterTableView().get_pageSize();
+    switch (args.get_commandName()) {
+        case "Page":
+        case "PageSize":
+            BindPorterAuditGrid();
+            break;
+    }
+}
+
+function PorterAuditSearch() {
+    clearTimeout(porterAuditTimer);
+    pageIndexPorterAudit = 0;
+    BindPorterAuditGrid();
+}
+
+function PorterAuditSearchDelayed() {
+    clearTimeout(porterAuditTimer);
+    porterAuditTimer = setTimeout(PorterAuditSearch, 500);
+}
+
+function ExportPorterAudit() {
+    var Sfrom = document.getElementById("txtfromdate");
+    var Sto = document.getElementById("txttodate");
+    var SearchText = document.getElementById("txtPorterAuditSearch").value;
+    var BuildingNo = $('#selBuildingNo').val() || '1';
+        
+    if (Sfrom.value.length == 0) { Sfrom.focus(); return false; }
+    if (Sto.value.length == 0) { Sto.focus(); return false; }
+    if (new Date(Sfrom.value) > new Date(Sto.value)) { Sto.focus(); return false; }
+
+    // Fetch all data for export (PageSize large)
+    var url = ReportUrl + "PROCESS=GETPORTERAUDIT&From=" + convertDate(Sfrom.value + "T00:00") +
+        "&To=" + convertDate(Sto.value + "T23:59") +
+        "&PageIndex=0&PageSize=100000&Search=" + encodeURIComponent(SearchText) + "&Buildingno=" + BuildingNo;
+
+    $('.loaderElement').css("display", "inline-block");
+
+    $.ajax({
+        url: url, type: 'POST', data: 'pData', dataType: 'json',
+        success: function (data) {
+            $('.loaderElement').css("display", "none");
+            if (!data || data.length == 0) { alert('No Records to Export.'); return; }
+            function FormatAuditDate(v) {
+                if (v == null || v === '') return '';
+                var d;
+                var m = /\/Date\((-?\d+)\)\//.exec(String(v));
+                d = m ? new Date(parseInt(m[1], 10)) : new Date(v);
+                if (isNaN(d.getTime())) return String(v);
+                function p(n) { return n < 10 ? '0' + n : n; }
+                return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' +
+                    p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+            }
+
+            function HtmlEsc(v) {
+                return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            var th = 'style="background-color:#0d6efd;color:#ffffff;font-weight:bold;font-family:monospace;font-size:12px;text-align:left;padding:8px;border:1px solid #0d6efd;"';
+            var td = 'style="font-family:monospace;font-size:12px;text-align:left;padding:6px;mso-number-format:\'\\@\';"';
+
+            var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>' +
+                '<table border="1" cellspacing="0" cellpadding="4">' +
+                '<colgroup><col width="200"><col width="100"><col width="100"><col width="180"><col width="180"></colgroup>' +
+                '<tr>' +
+                '<th ' + th + '>PORTER NAME</th>' +
+                '<th ' + th + '>GENDER</th>' +
+                '<th ' + th + '>REQUEST COUNT</th>' +
+                '<th ' + th + '>LOGIN TIME</th>' +
+                '<th ' + th + '>LOGOUT TIME</th>' +
+                '</tr>';
+
+            $.each(data, function (i, r) {
+                html += '<tr>' +
+                    '<td ' + td + '>' + HtmlEsc(r.PorterName) + '</td>' +
+                    '<td ' + td + '>' + HtmlEsc(r.Gender) + '</td>' +
+                    '<td ' + td + '>' + HtmlEsc(r.RequestCount) + '</td>' +
+                    '<td ' + td + '>' + HtmlEsc(FormatAuditDate(r.LoginTime)) + '</td>' +
+                    '<td ' + td + '>' + HtmlEsc(FormatAuditDate(r.LogoutTime)) + '</td>' +
+                    '</tr>';
+            });
+            html += '</table></body></html>';
+
+            var blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Porter_Audit_' + Sfrom.value + '_to_' + Sto.value + '.xls';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        },
+        error: function () { $('.loaderElement').css("display", "none"); }
+    });
+}
+
+
+
+
+
 function DeptValidate(FromDocReady, Sfrom, Sto) {
     var from = (FromDocReady) ? Sfrom + "T00:00" : convertDate(Sfrom.value + "T00:00"),
         to = (FromDocReady) ? Sto + "T23:59" : convertDate(Sto.value + "T23:59");
@@ -172,15 +347,23 @@ function DeptBindChart(msg) {
 
     var th = 'style="background:#0d6efd;color:#fff;padding:8px 12px;border:1px solid #fff;' +
         'font-family:monospace;font-size:12px;text-align:center;position:sticky;top:0;z-index:2;white-space:nowrap;"';
+
+    var thDept = 'style="background:#0d6efd;color:#fff;padding:8px 12px;border:1px solid #fff;' +
+        'font-family:monospace;font-size:12px;text-align:center;position:sticky;top:0;left:0;z-index:3;' +
+        'min-width:220px;max-width:280px;white-space:normal;"';
+
     var tdL = 'style="padding:6px 12px;border:1px solid #d5d5d5;font-size:12px;text-align:left;' +
-        'background:#fff;position:sticky;left:0;"';
+        'background:#fff;position:sticky;left:0;min-width:220px;max-width:280px;white-space:normal;word-wrap:break-word;line-height:1.4;"';
+
     var tdC = 'style="padding:6px 12px;border:1px solid #d5d5d5;font-size:12px;text-align:center;"';
     var tdT = 'style="padding:6px 12px;border:1px solid #d5d5d5;font-size:12px;text-align:center;font-weight:bold;background:#f3f7fc;"';
 
     var html = '<div style="width:100%;max-height:560px;overflow:auto;background:#fff;">' +
         '<table style="border-collapse:separate;border-spacing:0;width:100%;font-family:Arial,sans-serif;">';
 
-    html += '<thead><tr><th ' + th.replace('top:0;', 'top:0;left:0;z-index:3;') + '>DEPARTMENT</th>';
+    // Apply the updated thDept to the first header
+    html += '<thead><tr><th ' + thDept + '>DEPARTMENT</th>';
+
     $.each(catOrder, function (i, cat) { html += '<th ' + th + '>' + esc(cat) + '</th>'; });
     html += '<th ' + th + '>TOTAL</th></tr></thead><tbody>';
 
@@ -237,7 +420,7 @@ function ExportDeptReport() {
 
     var Url = ReportUrl + "PROCESS=DYNEXPORT&From=" + convertDate(ESFrom) + "&To=" + convertDate(ESTo) +
         "&Header=" + EHeader + "&PROC=SP_DEPT_EXPORT&DEPTIDS=" + encodeURIComponent(selDeptIDs || '');
-        
+
     $.ajax({
         url: Url,
         type: 'POST',
@@ -1531,7 +1714,7 @@ function BindGridDateWise() {
     }
 
     var FilterQuery = DWQueryBuilder();
-    var status = $('#selRequestStatus').val(), FinalUrl = ReportUrl + "PROCESS=DATEWISE&Search=" + encodeURIComponent(FilterQuery) + "&Status=" + status + "&From=" + convertDate(PFrom) + "&To=" + convertDate(PTo) + "&PageIndex=" + pageIndex + "&PageSize=" + pageSize+ "&DEPTIDS=" + encodeURIComponent(selDeptIDs || '');
+    var status = $('#selRequestStatus').val(), FinalUrl = ReportUrl + "PROCESS=DATEWISE&Search=" + encodeURIComponent(FilterQuery) + "&Status=" + status + "&From=" + convertDate(PFrom) + "&To=" + convertDate(PTo) + "&PageIndex=" + pageIndex + "&PageSize=" + pageSize + "&DEPTIDS=" + encodeURIComponent(selDeptIDs || '');
     $.ajax({
         url: FinalUrl,
         type: 'POST',
@@ -1999,7 +2182,7 @@ function Redirect(RedirectTo) {
 
 
 function DynExport(From, To, Header, PROC, title, deptIds) {
-    var Url = ReportUrl + "PROCESS=DYNEXPORT&From=" + convertDate(From) + "&To=" + convertDate(To) + "&Header=" + Header + "&PROC=" + PROC  +"&DEPTIDS=" + encodeURIComponent(deptIds || '');
+    var Url = ReportUrl + "PROCESS=DYNEXPORT&From=" + convertDate(From) + "&To=" + convertDate(To) + "&Header=" + Header + "&PROC=" + PROC + "&DEPTIDS=" + encodeURIComponent(deptIds || '');
     $.ajax({
         url: Url,
         type: 'POST',

@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../css/style.css" />
     <link href="../css/pager.css" rel="stylesheet" />
     <link href="../css/changepwd.css" rel="stylesheet" />
-    <link href="../css/ajax.min.css" rel="stylesheet" /> 
+    <link href="../css/ajax.min.css" rel="stylesheet" />
 
     <script src="../js/jquery-3.6.4.min.js" type="text/javascript"></script>
 
@@ -62,6 +62,7 @@
                 InitChangePassword();
                 // Preload New Request values.
                 LoadNewRequest();
+                InitSubPorterSumo();
                 LoadDepartments();
                 //setPagerEmpty();
 
@@ -616,6 +617,65 @@
             flex: 0 0 100% !important;
             padding: 0 !important;
         }
+
+
+        .multiporter-toggle {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+            .multiporter-toggle input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+        .multiporter-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            border-radius: 26px;
+            transition: background-color .4s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,.2);
+        }
+
+            .multiporter-slider:before {
+                position: absolute;
+                content: "";
+                height: 20px;
+                width: 20px;
+                left: 3px;
+                bottom: 3px;
+                background-color: #fff;
+                border-radius: 50%;
+                transition: transform .4s ease;
+                box-shadow: 0 1px 3px rgba(0,0,0,.3);
+            }
+
+        .multiporter-toggle input:checked + .multiporter-slider {
+            background-color: rgb(30,70,129);
+        }
+
+            .multiporter-toggle input:checked + .multiporter-slider:before {
+                transform: translateX(24px);
+            }
+
+        #ModalDefaultLoc .modal-content,
+        #ModalDefaultLoc #DivDefaultLocation,
+        #ModalDefaultLoc #DefaultLocationContent {
+            overflow: visible !important;
+        }
+
+        #ModalDefaultLoc .LocationBox {
+            z-index: 1060;
+        }
     </style>
 </head>
 
@@ -1148,7 +1208,7 @@
                                                 </select>
                                             </div>
                                             <div class="d-flex align-items-center" style="flex: 1.5; min-width: 200px; gap: 10px;">
-                                                <label style="font-size: 1rem !important; color: red !important; font-weight: bold; margin-bottom: 0; white-space: nowrap;">DEPARTMENT</label>
+                                                <label style="font-size: 1rem !important; color: red !important; font-weight: bold; margin-bottom: 0; white-space: nowrap;">GROUP</label>
                                                 <select name="selectDept" id="search_Department" class="form-control search_test" style="height: 45px; flex: 1;" onchange="OnchangeDept(this);return false;">
                                                     <option value="0">-- Select --</option>
                                                 </select>
@@ -2299,22 +2359,34 @@
                                 <td style="width: 60%; vertical-align: middle;">
                                     <table>
                                         <tr>
-                                            <td style="font-size: 11pt; color: rgb(30, 70, 129); font-weight: bold; line-height: 25px; text-align: center; vertical-align: middle; padding-left: 30px;">PORTER :</td>
-                                            <td style="line-height: 25px; text-align: center; vertical-align: middle; padding: 20px; width: 300px">
-                                                <%--<asp:Label ID="LBLPorterNam" ClientIDMode="Static" runat="server" Font-Size="11pt"
-                                                    Style="font-size: 11pt; color: rgb(30, 70, 129); font-weight: bold;" Text=""> </asp:Label>--%>
-
+                                            <td style="font-size: 11pt; color: rgb(30,70,129); font-weight: bold; text-align: center; vertical-align: middle; padding-left: 30px; white-space: nowrap;">PORTER :</td>
+                                            <td style="text-align: center; vertical-align: middle; padding: 20px; width: 300px; position: relative;">
                                                 <select name="selectFloor" id="search_PorterMT" tabindex="3" class="form-control search_test" style="width: 280px" onchange="OnChangeMTPorters(this);">
                                                     <option value="0">--Select--</option>
                                                 </select>
+
+                                                <span id="spanSubPorter" style="display: none; position: absolute; left: 100%; bottom: -2%; transform: translateY(-50%); white-space: nowrap;">
+                                                    <span style="font-size: 11pt; color: rgb(30,70,129); font-weight: bold; font-family: Monospace; padding-right: 10px;">SUB PORTER :</span>
+                                                    <select name="selectFloor" id="search_SubPorterMT" tabindex="4" class="form-control search_test sub_porter"
+                                                        style="width: 280px; display: inline-block; vertical-align: middle;" onchange="OnChangeMTSubPorters(this);">
+                                                        <option value="0">--Select--</option>
+                                                    </select>
+                                                </span>
                                             </td>
                                         </tr>
                                     </table>
                                 </td>
 
-                                <td style="vertical-align: middle;">
-                                    <div id="btnAddTasks" class="btnAssignAdhoc" onclick="AbortAllActiveRuquests();AssignTasks();return false;">
-                                        ASSIGN
+                                <td style="vertical-align: middle; width: 40%;">
+                                    <div style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; width: 220px; position: relative; left: 180px;">
+                                        <div id="btnAddTasks" class="btnAssignAdhoc" onclick="AbortAllActiveRuquests();AssignTasks();return false;">ASSIGN</div>
+                                        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 100%; margin-bottom: 20px;">
+                                            <span style="font-size: 11pt; color: rgb(30,70,129); font-weight: bold; font-family: Monospace;">MULTIPORTER</span>
+                                            <label class="multiporter-toggle">
+                                                <input type="checkbox" id="chkMultiPorterAssign" onchange="OnToggleMultiPorter(this);">
+                                                <span class="multiporter-slider"></span>
+                                            </label>
+                                        </div>
                                     </div>
                                 </td>
                             </tr>

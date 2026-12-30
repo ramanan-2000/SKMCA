@@ -368,7 +368,7 @@
                                                     <td>Current Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtCurPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtCurPassword" runat="server" Width="180px" class="txtpwd" autocomplete="new-password" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCurrent" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -379,7 +379,7 @@
                                                     <td>New Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtPassword" runat="server" autocomplete="new-password" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"
@@ -390,7 +390,7 @@
                                                     <td>Confirm Password
                                                     </td>
                                                     <td align="center">
-                                                        <asp:TextBox ID="TxtConfirmPassword" runat="server" Width="180px" class="txtpwd" ClientIDMode="Static"
+                                                        <asp:TextBox ID="TxtConfirmPassword" runat="server" autocomplete="new-password" Width="180px" class="txtpwd" ClientIDMode="Static"
                                                             Style="border: 1px solid #ded6d6 !important; margin-bottom: 0px !important; padding-left: 5px"
                                                             TextMode="Password"></asp:TextBox>
                                                         <asp:Label ID="ErCPassword" runat="server" Text="*" ForeColor="Red" Font-Size="Medium"

@@ -817,11 +817,10 @@ function setNearByZones() {
 }
 
 
-function setEditRole(RoleID, RoleName, valHome, valTRACK, valReport, valRoutine, valPorter, valTaskType, valLocations, valUpload, valgroup, valRemarks, valUsers, valRoles, valPerform, valBREAKS, valDEPARTMENT, valIsActive) {
+function setEditRole(RoleID, RoleName, valHome, valTRACK, valReport, valRoutine, valPorter, valTaskType, valLocations, valUpload, valgroup, valRemarks, valUsers, valRoles, valPerform, valBREAKS, valIsActive) {
     $('#chkHOME').attr("src", valHome); $('#chkTRACK').attr("src", valTRACK); $('#chkREPORT').attr("src", valReport); $('#chkROUTINE').attr("src", valRoutine); $('#chkPORTER').attr("src", valPorter);
     $('#chkTASKTYPE').attr("src", valTaskType); $('#chkLOCATION').attr("src", valLocations); $('#chkUPLOAD').attr("src", valUpload); $('#chkGROUP').attr("src", valgroup); $('#chkREMARKS').attr("src", valRemarks);
     $('#chkUSER').attr("src", valUsers); $('#chkROLE').attr("src", valRoles); $('#chkPERFORM').attr("src", valPerform); $('#chkBREAKS').attr("src", valBREAKS);
-    $('#chkDEPARTMENT').attr("src", valDEPARTMENT);
     $('#chkIsActive').attr("src", valIsActive);
 
     ERoleID = RoleID; Erolename = RoleName;
@@ -839,7 +838,7 @@ function addRole() {
     ENearByZoneIDs = ''; ENearByZoneArr = ''; setNearByZones(); ETreeID = '';
     $('#chkIsActive').attr("src", "../images/CCheck.png");
     $('#chkHOME').attr("src", srcEmpty); $('#chkTRACK').attr("src", srcEmpty); $('#chkREPORT').attr("src", srcEmpty); $('#chkROUTINE').attr("src", srcEmpty); $('#chkPORTER').attr("src", srcEmpty); $('#chkTASKTYPE').attr("src", srcEmpty); $('#chkLOCATION').attr("src", srcEmpty);
-    $('#chkUPLOAD').attr("src", srcEmpty); $('#chkGROUP').attr("src", srcEmpty); $('#chkREMARKS').attr("src", srcEmpty); $('#chkUSER').attr("src", srcEmpty); $('#chkROLE').attr("src", srcEmpty); $('#chkPERFORM').attr("src", srcEmpty); $('#chkDEPARTMENT').attr("src", srcEmpty);
+    $('#chkUPLOAD').attr("src", srcEmpty); $('#chkGROUP').attr("src", srcEmpty); $('#chkREMARKS').attr("src", srcEmpty); $('#chkUSER').attr("src", srcEmpty); $('#chkROLE').attr("src", srcEmpty); $('#chkPERFORM').attr("src", srcEmpty); 
 
     ShowModaladdRole(); $('#LocationHeader').html('Add Role');
     setTimeout(function () { $('#txtUserName').focus(); }, 500);
@@ -857,7 +856,6 @@ function submitRoles() {
         $('#txtRoleName').focus();
         $('#txtRoleName').css('border', '2px solid red'); setTimeout(function () { $('#txtRoleName').css('border', '1px solid rgb(248, 247, 247)'); }, 2500);
     }
-    else chkDEPARTMENT
     AddUpdateRole(RoleName, ((Action == 'Add Role') ? "INSERT" : "UPDATE"));
 
 }
@@ -956,13 +954,13 @@ function GridRoles_RowDataBound(sender, args) {
     var HOME = args.get_item().getDataKeyValue("HOME"), TRACK = args.get_item().getDataKeyValue("TRACK"), REPORTS = args.get_item().getDataKeyValue("REPORTS"), ROUTINE = args.get_item().getDataKeyValue("ROUTINE"),
         PORTER = args.get_item().getDataKeyValue("PORTER"), TASKTYPE = args.get_item().getDataKeyValue("TASKTYPE"), LOCATIONS = args.get_item().getDataKeyValue("LOCATIONS"), UPLOAD = args.get_item().getDataKeyValue("UPLOAD"),
         GROUP = args.get_item().getDataKeyValue("GROUP"), REMARKS = args.get_item().getDataKeyValue("REMARKS"), USERS = args.get_item().getDataKeyValue("USERS"), ROLES = args.get_item().getDataKeyValue("ROLES"),
-        P3RFORMLOGS = args.get_item().getDataKeyValue("P3RFORMLOGS"), ISACTIVE = args.get_item().getDataKeyValue("ISACTIVE"), BREAKS = args.get_item().getDataKeyValue("BREAKS"), DEPARTMENT = args.get_item().getDataKeyValue("DEPARTMENT");
+        P3RFORMLOGS = args.get_item().getDataKeyValue("P3RFORMLOGS"), ISACTIVE = args.get_item().getDataKeyValue("ISACTIVE"), BREAKS = args.get_item().getDataKeyValue("BREAKS");
 
 
     var cellHOME = args.get_item().get_cell("HOME"), cellTRACK = args.get_item().get_cell("TRACK"), cellREPORTS = args.get_item().get_cell("REPORTS"), cellROUTINE = args.get_item().get_cell("ROUTINE"),
         cellPORTER = args.get_item().get_cell("PORTER"), cellTASKTYPE = args.get_item().get_cell("TASKTYPE"), cellLOCATIONS = args.get_item().get_cell("LOCATIONS"), cellUPLOAD = args.get_item().get_cell("UPLOAD"),
         cellGROUP = args.get_item().get_cell("GROUP"), cellREMARKS = args.get_item().get_cell("REMARKS"), cellUSERS = args.get_item().get_cell("USERS"), cellROLES = args.get_item().get_cell("ROLES"),
-        cellP3RFORMLOGS = args.get_item().get_cell("P3RFORMLOGS"), cellISACTIVE = args.get_item().get_cell("ISACTIVE"), cellBREAKS = args.get_item().get_cell("BREAKS"), cellDEPARTMENT = args.get_item().get_cell("DEPARTMENT");
+        cellP3RFORMLOGS = args.get_item().get_cell("P3RFORMLOGS"), cellISACTIVE = args.get_item().get_cell("ISACTIVE"), cellBREAKS = args.get_item().get_cell("BREAKS");
 
     var valHOMESrc = ((HOME == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
         valTRACKSrc = ((TRACK == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
@@ -978,8 +976,7 @@ function GridRoles_RowDataBound(sender, args) {
         valROLESSrc = ((ROLES == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
         valP3RFORMLOGSSrc = ((P3RFORMLOGS == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
         valBREAKSSrc = ((BREAKS == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
-        valISACTIVESrc = ((ISACTIVE == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png"),
-        valDEPARTMENTSrc = ((DEPARTMENT == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png");
+        valISACTIVESrc = ((ISACTIVE == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png");
 
     var valHOME = $('<a></a>').html("<img src='" + ((HOME == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,1" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
         valTRACK = $('<a></a>').html("<img src='" + ((TRACK == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,2" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
@@ -995,13 +992,12 @@ function GridRoles_RowDataBound(sender, args) {
         valROLES = $('<a></a>').html("<img src='" + ((ROLES == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,12" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
         valP3RFORMLOGS = $('<a></a>').html("<img src='" + ((P3RFORMLOGS == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,13" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
         valBREAKS = $('<a></a>').html("<img src='" + ((BREAKS == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,14" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
-        valISACTIVE = $('<a></a>').html("<img src='" + ((ISACTIVE == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,'ISACTIVE'" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
-        valDEPARTMENT = $('<a></a>').html("<img src='" + ((DEPARTMENT == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,15" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer");
+        valISACTIVE = $('<a></a>').html("<img src='" + ((ISACTIVE == "1") ? "../images/CCheck.png" : "../images/CNoCheck.png") + "'" + ' onclick="setRole(' + "'" + RoleID + "',this,'ISACTIVE'" + ');" ' + " alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer");
 
 
     var cellEdit = args.get_item().get_cell("EDIT");
     var editLink = '<div class="add-task-link" onclick="setEditRole(' + "'" + RoleID + "','" + rolename + "','" + valHOMESrc + "','" + valTRACKSrc + "','" + valREPORTSSrc + "','" + valROUTINESrc + "','" +
-        valPORTERSrc + "','" + valTASKTYPESrc + "','" + valLOCATIONSSrc + "','" + valUPLOADSrc + "','" + valGROUPSrc + "','" + valREMARKSSrc + "','" + valUSERSSrc + "','" + valROLESSrc + "','" + valP3RFORMLOGSSrc + "','" + valBREAKSSrc + "','" + valDEPARTMENTSrc + "','" + valISACTIVESrc + "'" + ');"> <a href="javascript:void(0)" class="btn btn-indexblue"><img src="../images/memo.png" alt="Add Task"> </a> </div>',
+        valPORTERSrc + "','" + valTASKTYPESrc + "','" + valLOCATIONSSrc + "','" + valUPLOADSrc + "','" + valGROUPSrc + "','" + valREMARKSSrc + "','" + valUSERSSrc + "','" + valROLESSrc + "','" + valP3RFORMLOGSSrc + "','" + valBREAKSSrc + "','" + valISACTIVESrc + "'" + ');"> <a href="javascript:void(0)" class="btn btn-indexblue"><img src="../images/memo.png" alt="Add Task"> </a> </div>',
         //    NearByIcon = $('<a onclick="ShowNearByLoc(' + "'" + defalutlocation + "'" + ');" > </a>').html("<img src='../images/Location.png' alt='Assign'  height='25px' class='GridIcons' style='cursor:pointer' />").css("cursor", "pointer").append("<span style='text-decoration: underline;font-weight: bold;'>Zones</span>"),
         //    c = "<img src='Images/MultiTask.PNG'  width='35px' height='35px' alt='MultiTask'  />",
         //    startIcon = $('<a></a>').html("<img src='../RequestNew/images/Start.png' alt='Assign'  height='22px' class='GridIcons' />").css("cursor", "pointer"),
@@ -1009,9 +1005,9 @@ function GridRoles_RowDataBound(sender, args) {
         //var ResetIcon = '<button type="button" class="btn btn-outline w-80" onclick="ResetPassword(' + "'" + UserID + "'," + "'" + UserName + "'" + ');return false;" style="background-color: #a4a4a4;padding: 5px 15px;">  <table style="width:100%"> <tr> <td align="center">   <img src="../images/refresh.png"></td> </tr>   <tr> <td align="center" style="color: red;transition: 0.5s;border-radius: 10px;font-size: 15px;font;font-weight: bold;font-family: monospace;">RESET PASSWORD</td></tr>  </table> </button >';
         RUID = args.get_item().getDataKeyValue("USERID");
 
-    $(cellEdit).html(editLink); $(cellDEPARTMENT).html(valDEPARTMENT);
+    $(cellEdit).html(editLink); 
     $(cellHOME).html(valHOME); $(cellTRACK).html(valTRACK); $(cellREPORTS).html(valREPORTS); $(cellROUTINE).html(valROUTINE); $(cellPORTER).html(valPORTER); $(cellTASKTYPE).html(valTASKTYPE); $(cellLOCATIONS).html(valLOCATIONS); $(cellUPLOAD).html(valUPLOAD);
-    $(cellGROUP).html(valGROUP); $(cellREMARKS).html(valREMARKS); $(cellUSERS).html(valUSERS); $(cellROLES).html(valROLES); $(cellP3RFORMLOGS).html(valP3RFORMLOGS); $(cellBREAKS).html(valBREAKS); $(cellDEPARTMENT).html(valDEPARTMENT); $(cellISACTIVE).html(valISACTIVE);
+    $(cellGROUP).html(valGROUP); $(cellREMARKS).html(valREMARKS); $(cellUSERS).html(valUSERS); $(cellROLES).html(valROLES); $(cellP3RFORMLOGS).html(valP3RFORMLOGS); $(cellBREAKS).html(valBREAKS); $(cellISACTIVE).html(valISACTIVE);
     //$(finishIcon).click(function () {
     //    clearInterval(Reload); AbortAllActiveRuquests();
     //    ShowModalPopUp('ModalFinish');

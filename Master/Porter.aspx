@@ -246,10 +246,37 @@
             min-width: 160px;
             height: 40px !important;
             padding: 0 30px 0 12px !important;
-            line-height: normal !important; 
+            line-height: normal !important;
             font-size: 14px;
             flex-shrink: 0;
         }
+
+        .btn-delete-custom {
+            background-color: #a4a4a4 !important;
+            border-color: #a4a4a4 !important;
+            color: #ffffff !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            padding: 10px 22px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+        }
+
+            .btn-delete-custom img {
+                width: 18px;
+                height: 18px;
+                object-fit: contain;
+                margin-right: 0 !important;
+            }
+
+            .btn-delete-custom:hover {
+                background-color: #8e8e8e !important;
+                border-color: #8e8e8e !important;
+                color: #ffffff !important;
+            }
     </style>
 </head>
 <body>

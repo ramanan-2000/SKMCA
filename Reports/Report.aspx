@@ -31,7 +31,7 @@
                 urlPageValidation = '<%=ConfigurationManager.AppSettings["HTTP"].ToString() %>' + '://' + '<%=ConfigurationManager.AppSettings["EPEServer"].ToString() %>' + ':' + '<%=ConfigurationManager.AppSettings["AppPort"].ToString() %>' + "/MasterPage/Service/Service.aspx?",
                 RenderAt = 'ChartRenderAt', InnerReport = '1', InnerOption = '1', selDeptIDs = '', PFrom = '', PTo = '', pageSize = 15, pageIndex = 0, OldCatID = 0;
             var InputID = 'txtDeptLocation', selDeptIDs = '', searchLocation = [], selDepts = '';
-
+            var PorterAuditGridID = '<%= GridPorterAudit.ClientID %>';
 
 
             var width = ($(window).width() * 70) / 100, ChartHeight = '420';
@@ -124,6 +124,10 @@
                 }
                 else if (InnerReport == 'Report9') {
                     DeptValidate(false, Sfrom, Sto);
+                    return false;
+                }
+                else if (InnerReport == 'Report10') {
+                    BindPorterAuditGrid();
                     return false;
                 }
                 return false;
@@ -1055,6 +1059,28 @@
             gap: 10px;
         }
 
+        .AuditGrid.RadGrid_Metro .rgHeader,
+        .AuditGrid.RadGrid_Metro .rgHeader a {
+            padding: 8px 10px !important;
+            text-align: left !important;
+        }
+
+        .AuditGrid.RadGrid .rgClipCells .rgRow > td,
+        .AuditGrid.RadGrid .rgClipCells .rgAltRow > td {
+            padding: 8px 10px !important;
+            text-align: left !important;
+        }
+
+        #tdPorterAudit > td {
+            padding: 0 !important;
+        }
+
+        .row-search-porter-audit {
+            display: flex !important;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
         @media (min-width: 992px) {
 
             #tblFilterWrap .filter-row:not(.dw-layout) {
@@ -1356,6 +1382,14 @@
                                                             WISE
                                                         </p>
                                                     </td>
+                                                    <td style="background-repeat: no-repeat; background-position: center;"
+                                                        class="InnerReqIcon" valign="middle" align="center" id="Report10" onclick="selectReport('Report10','Cat'); return false;">
+                                                        <p class="InnerReqText">
+                                                            PORTER
+                                                           <br />
+                                                            AUDIT
+                                                        </p>
+                                                    </td>
                                                 </tr>
                                             </table>
 
@@ -1521,7 +1555,7 @@
                                                                                                             <!-- Label -->
                                                                                                             <div class="col-md-2">
                                                                                                                 <label class="dept-label">
-                                                                                                                    Dept.
+                                                                                                                    Grp.
                                                                                                                 </label>
                                                                                                             </div>
 
@@ -1671,6 +1705,21 @@
                                                                                             <div class="col-md-1" id="tdDeptExport" style="display: none">
                                                                                                 <a href="#" onclick="ExportDeptReport(); return false;" title="Export to Excel">
                                                                                                     <img src="../images/Exports.PNG" alt="Export" style="max-width: 40px">
+                                                                                                </a>
+                                                                                            </div>
+
+                                                                                            <div class="col-md-3" id="divPorterAuditSearch" style="display: none;">
+                                                                                                <input type="text" id="txtPorterAuditSearch" maxlength="50" autocomplete="off"
+                                                                                                    placeholder="Search Porter Name..."
+                                                                                                    class="form-control"
+                                                                                                    style="height: 55px; font-weight: bold; color: #757575;"
+                                                                                                    oninput="PorterAuditSearchDelayed();"
+                                                                                                    onkeypress="if(event.key === 'Enter') { PorterAuditSearch(); return false; }" />
+                                                                                            </div>
+
+                                                                                            <div class="col-md-1" id="tdPorterAuditExport" style="display: none">
+                                                                                                <a href="#" onclick="ExportPorterAudit(); return false;" title="Export">
+                                                                                                    <img src="../images/Exports.PNG" style="max-width: 40px" alt="Export">
                                                                                                 </a>
                                                                                             </div>
                                                                                         </div>
@@ -2224,6 +2273,56 @@
                                                                                         <HeaderStyle Width="100px" />
                                                                                     </telerik:GridBoundColumn>
 
+                                                                                </Columns>
+                                                                            </MasterTableView>
+                                                                        </telerik:RadGrid>
+                                                                    </td>
+                                                                </tr>
+
+                                                                <tr id="tdPorterAudit" style="display: none">
+                                                                    <td colspan="2">
+                                                                        <!-- Total Count -->
+                                                                        <div class="row" style="margin-bottom: 10px; margin-top: 20px; display: flex; align-items: center;">
+                                                                            <div class="col-md-6" style="text-align: left; padding-left: 15px;">
+                                                                                <span style="font-size: 16px; font-family: monospace; font-weight: bold; color: #333;">Total Count : <span id="spanPorterAuditCount" style="font-weight: bold; color: #0d6efd;">0</span>
+                                                                                </span>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <!-- THE GRID -->
+                                                                        <telerik:RadGrid ID="GridPorterAudit" runat="server" CssClass="AuditGrid"
+                                                                            AllowPaging="true" AutoGenerateColumns="false" Width="100%"
+                                                                            Style="background-color: White; margin-top: 0; height: 500px;" Skin="Metro">
+                                                                            <HeaderStyle HorizontalAlign="Left" />
+                                                                            <PagerStyle AlwaysVisible="true" Position="Top"></PagerStyle>
+                                                                            <ItemStyle CssClass="ReportFont" HorizontalAlign="Left" />
+                                                                            <AlternatingItemStyle CssClass="ReportFont" HorizontalAlign="Left" />
+                                                                            <ClientSettings>
+                                                                                <ClientEvents OnCommand="GridPorterAudit_Command" />
+                                                                            </ClientSettings>
+                                                                            <MasterTableView ClientDataKeyNames="PorterName,Gender,RequestCount,LoginTime,LogoutTime"
+                                                                                NoMasterRecordsText="NO AUDIT RECORDS FOUND." TableLayout="Fixed" PageSize="15" Width="100%">
+                                                                                <Columns>
+                                                                                    <telerik:GridBoundColumn HeaderText="PORTER NAME" DataField="PorterName" UniqueName="PorterName">
+                                                                                        <HeaderStyle Width="30%" HorizontalAlign="Left" />
+                                                                                        <ItemStyle HorizontalAlign="Left" />
+                                                                                    </telerik:GridBoundColumn>
+                                                                                    <telerik:GridBoundColumn HeaderText="GENDER" DataField="Gender" UniqueName="Gender">
+                                                                                        <HeaderStyle Width="15%" HorizontalAlign="Left" />
+                                                                                        <ItemStyle HorizontalAlign="Left" />
+                                                                                    </telerik:GridBoundColumn>
+                                                                                    <telerik:GridBoundColumn HeaderText="REQUEST COUNT" DataField="RequestCount" UniqueName="RequestCount">
+                                                                                        <HeaderStyle Width="15%" HorizontalAlign="Center" />
+                                                                                        <ItemStyle HorizontalAlign="Center" />
+                                                                                    </telerik:GridBoundColumn>
+                                                                                    <telerik:GridBoundColumn HeaderText="LOGIN TIME" DataField="LoginTime" UniqueName="LoginTime">
+                                                                                        <HeaderStyle Width="20%" HorizontalAlign="Left" />
+                                                                                        <ItemStyle HorizontalAlign="Left" />
+                                                                                    </telerik:GridBoundColumn>
+                                                                                    <telerik:GridBoundColumn HeaderText="LOGOUT TIME" DataField="LogoutTime" UniqueName="LogoutTime">
+                                                                                        <HeaderStyle Width="20%" HorizontalAlign="Left" />
+                                                                                        <ItemStyle HorizontalAlign="Left" />
+                                                                                    </telerik:GridBoundColumn>
                                                                                 </Columns>
                                                                             </MasterTableView>
                                                                         </telerik:RadGrid>

@@ -2558,6 +2558,38 @@ public class DataAccess
         return (ds.Rows.Count > 0) ? ds.Rows[0]["RESULT"].ToString() : string.Empty;
     }
 
+    public static DataTable GetPorterAuditData(string From, string To, string PageIndex, string PageSize, string Search, int buildingNo)
+    {
+        DataTable dt = new DataTable();
+        SqlConnection Con = new SqlConnection(ConfigurationManager.ConnectionStrings["cineConn"].ToString());
+        try
+        {
+            SqlCommand cmd = new SqlCommand("SP_GETPORTERAUDIT", Con);
+            cmd.CommandTimeout = 1000;
+            cmd.Parameters.AddWithValue("@FROM", From);
+            cmd.Parameters.AddWithValue("@TO", To);
+            cmd.Parameters.AddWithValue("@PAGEINDEX", PageIndex);
+            cmd.Parameters.AddWithValue("@PAGESIZE", PageSize);
+            cmd.Parameters.AddWithValue("@SEARCH", Search ?? "");
+            cmd.Parameters.AddWithValue("@BUILDINGNO", buildingNo);
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            SqlDataAdapter adpt = new SqlDataAdapter(cmd);
+            Con.Open();
+            adpt.Fill(dt);
+        }
+        catch (Exception ex)
+        {
+            InsertError(ex.Message, "SP_GETPORTERAUDIT");
+            dt = new DataTable();
+        }
+        finally
+        {
+            if (Con.State == ConnectionState.Open)
+                Con.Close();
+        }
+        return dt;
+    }
     public static DataSet PersetMaster(string ProcedureName, string Msg, string GroupName, string ID, string process)
     {
         DataSet ds = new DataSet();

@@ -2,7 +2,7 @@
 
 var arr = ["TextSOURCE", "TextCATEGORY", "TextDESTINATION"], ReqIcon = ["divTotalPercentage", "divPendingPercentage", "divAssignedPercentage", "divInprogressPercentage", "divCompletedPercentage", "divPendingOnHoldPercentage", "divPrebookeddPercentage", "divCancelledPercentage", "divCancelledPercentage", "divTatExceededPercentage"],
     Source = '', Dest = '', User = '', Cat = '', AStatus = '', CancelReqId = '', EStatus = '', Intervl = 0, EReqId = '', ReqArr = ["divTotalPercentage", "divPendingPercentage", "divAssignedPercentage", "divInprogressPercentage", "divCompletedPercentage", "divPendingOnHoldPercentage", "divPrebookeddPercentage", "divCancelledPercentage", "divCancelledPercentage", "divTatExceededPercentage"],
-    CurPendProcess = '', AReqId = '', MReqId = '', IsChecked = false, Port = '', Name = "", RequestType = '', CurrentCancelStatus = '',SelectedDeptID = '0';
+    CurPendProcess = '', AReqId = '', MReqId = '', IsChecked = false, Port = '', Name = "", RequestType = '', CurrentCancelStatus = '', SelectedDeptID = '0';
 var ReqArrChart = ["divTotalPercentage", "divPendingPercentage", "divAssignedPercentage", "divInprogressPercentage", "divCompletedPercentage"],
     ReqArrDiv = ["divPendingOnHoldPercentage", "divPrebookeddPercentage", "divCancelledPercentage", "divCancelledPercentage", "divTatExceededPercentage"],
     ReqArrUserDiv = ["divOnDuty", "divBusy", "divIdle", "divOnBreak", "divMaxTask", "divMinTask", "divAvgCount"];
@@ -95,12 +95,12 @@ function INQueryBuilder() {
     var PateintQuery = '',//getValues('search_PatientRemarks', 'txtSearchPatient'),
         TaskQuery = getValues('search_TaskFields', 'txtSearchTask'),
 
-        DeptQuery = '', HaywoodQuery = (IsHaywood) ? ' AND ( L.FLOORID IN (11,12,13,14) OR D.FLOORID IN (11,12,13,14) ) ' : ' AND ( L.FLOORID NOT IN (11,12,13,14) AND D.FLOORID NOT IN (11,12,13,14) ) ';
+        DeptQuery = '', HaywoodQuery = (IsHaywood) ? ' AND ( L.FLOORID IN (11,12,13,14) OR D.FLOORID IN (11,12,13,14) ) ' : ' AND ( L.FLOORID NOT IN (11,12,13,14) OR D.FLOORID NOT IN (11,12,13,14) ) ';
     if (SelectedDeptID && SelectedDeptID !== '0') {
-        DeptQuery = " AND ( L.DEPARTMENTID = '" + SelectedDeptID + "' OR D.DEPARTMENTID = '" + SelectedDeptID + "' ) ";
+        DeptQuery = " AND ( L.GroupId = '" + SelectedDeptID + "' OR D.GroupId = '" + SelectedDeptID + "' ) ";
     }
- 
-    var finalQuery = ((PateintQuery.length > 0) ? ((TaskQuery.length > 0) ? ' AND ( ( ' + PateintQuery + ' ) OR ( ' + TaskQuery + ' ) ) ' : ' AND  ( ' + PateintQuery + ' ) ') : ((TaskQuery.length > 0) ? ' AND  ( ' + TaskQuery + ' ) ' : '')) + HaywoodQuery + DeptQuery ;
+
+    var finalQuery = ((PateintQuery.length > 0) ? ((TaskQuery.length > 0) ? ' AND ( ( ' + PateintQuery + ' ) OR ( ' + TaskQuery + ' ) ) ' : ' AND  ( ' + PateintQuery + ' ) ') : ((TaskQuery.length > 0) ? ' AND  ( ' + TaskQuery + ' ) ' : '')) + HaywoodQuery + DeptQuery;
 
     return finalQuery;
 }
@@ -619,13 +619,14 @@ function setCategories(Id) {
 
     ReqCat = Id;
 }
-
+function hasVal(v) { return !!v && v !== '0'; }
 function OnChangeMTPorters(ele) {
     var value = $(ele).val(), selText = $('#search_PorterMT option:selected').text();
 
     ATPorterID = value;
     ATPorterName = selText.split("(")[0];
-
+    if (IsMultiPorterEnabled() && hasVal(value) && hasVal(SubPorterID))
+        return;
     PendingTasks = ''; PorterCurTasks = '';
     GetPorterTasks(value);
 
@@ -709,9 +710,14 @@ function setNewTask() {
 }
 function setDefaultLocation() {
     var DefaultLocationID = sessionStorage.getItem('FROMID'), DefaultLocation = sessionStorage.getItem('FROMLOCATION'), DefaultHaywood = sessionStorage.getItem('ISHaywood');
-    if (DefaultLocationID !== '0') {
+    if (DefaultLocationID && DefaultLocationID !== '0' && DefaultLocationID !== 'null' && DefaultLocation && DefaultLocation !== 'null') {
         RFromID = DefaultLocationID; $('#txtFromLoc').val(DefaultLocation);
         FHaywood = (DefaultHaywood != null) ? DefaultHaywood : 'NO';
+    }
+    else {
+        RFromID = '0';
+        $('#txtFromLoc').val('');
+        FHaywood = 'NO';
     }
 }
 function OnChangeRemarks(ele, txtRemark) {
@@ -1270,7 +1276,7 @@ function clearAllCheckBox(eleID) {
 }
 
 function BindLocation(Id, Value, type, Haywood) {
-    DeptFilter[type] = '0'; 
+    DeptFilter[type] = '0';
     var PFHaywood = FHaywood, PTHaywood = ToHaywood;
     if (type == "SF") {
         RFromID = Id;
@@ -1290,7 +1296,7 @@ function BindLocation(Id, Value, type, Haywood) {
     else if (type == "DF") {
         sessionStorage.setItem('FROMID', Id); sessionStorage.setItem('FROMLOCATION', Value);
         sessionStorage.setItem('ISHaywood', Haywood);
-        FHaywood = Haywood; 
+        FHaywood = Haywood;
         $("#txtDefaultLoc").val(Value);
         $("#spanCurLocation").html(Value);
         $("#spanDFLocation").html(Value);
@@ -1457,10 +1463,14 @@ function setRequestUsers(Process) {
 
 function AddTask(PRName, FPId, status) {
     //GTagID = cTagID;
-    PorterCurTasks = ''; PendingTasks = ''; ATPorterID = ''; ATPorterName = ''; ATReqNB = ''; ATStatus = ''; FPId = ''; MTCount = 60; clearInterval(MTInterval);
+    PorterCurTasks = ''; PendingTasks = ''; ATPorterID = ''; ATPorterName = ''; ATReqNB = ''; ATStatus = ''; FPId = ''; MTCount = 60; SubPorterID = ''; SubPorterName = ''; clearInterval(MTInterval);
     //$('#LBLPorterNam').text(PRName);
 
-
+    $('#chkMultiPorterAssign').prop('checked', false);
+    window.IS_MULTIPORTER = 0;
+    $('#spanSubPorter').hide();
+    if ($('#search_SubPorterMT')[0] && $('#search_SubPorterMT')[0].sumo)
+        $('#search_SubPorterMT')[0].sumo.selectItem('0');
     GetPorterTasks(FPId); ATPorterName = PRName; ATStatus = status; startMTCount();
     LoadMTPorters();
     $('#search_PorterMT')[0].sumo.selectItem('0');
@@ -1701,56 +1711,58 @@ function LoadTableRequest(Process, tblRequset) {
     });
 }
 
-
+function ShowAssignAlert(msg) {
+    $('#spanErrorMessage').html(msg);
+    $('#modalAlert').css('z-index', 1060);
+    ShowModalPopUp('modalAlert');
+    setTimeout(function () { HideModalPopUp('modalAlert'); }, 3000);
+}
 
 function AssignTasks() {
     var UID = sessionStorage.getItem('ID');
-    PorterCurTasks = (PorterCurTasks.substr(PorterCurTasks.length - 1) == "_") ? PorterCurTasks.substring(0, (PorterCurTasks.length - 1)) : PorterCurTasks;
-    ATReqNB = (ATReqNB.substr(ATReqNB.length - 1) == ",") ? ATReqNB.substring(0, (ATReqNB.length - 1)) : ATReqNB;
-    var ATTasks = ATReqNB.replace(/,/g, ", #"), IsMult = (ATReqNB.includes(',') ? ' have ' : ' has ');
-    ATTasks = ATTasks.replace(/,([^,]*)$/, ' and ' + '$1');
-    $('#' + ((ATPorterID.length > 0) ? 'spanMTTasks' : 'spanMTNTasks')).text("#" + ATTasks + IsMult);
-    if (ATPorterID.length > 0) {
-        $('#spanMTPorter').text(ATPorterName + ' ');
-        $('#spanMTPorterNTasks').text(ATPorterName + ' ');
+    if (IsMultiPorterEnabled()) {
+        var mainPorter = $('#search_PorterMT').val();
+        var subPorter = $('#search_SubPorterMT').val();
+        if (!mainPorter || mainPorter === '0') { ShowAssignAlert('Please select a Porter.'); return; }
+        if (!subPorter || subPorter === '0') { ShowAssignAlert('Please select a Sub Porter.'); return; }
+        if (mainPorter === subPorter) { ShowAssignAlert('Porter and Sub Porter cannot be the same.'); return; }
     }
+    var SubID = SubPorterID || '', SubName = SubPorterName || '';
 
+    PorterCurTasks = (PorterCurTasks.substr(PorterCurTasks.length - 1) == "_") ? PorterCurTasks.substring(0, PorterCurTasks.length - 1) : PorterCurTasks;
+    ATReqNB = (ATReqNB.substr(ATReqNB.length - 1) == ",") ? ATReqNB.substring(0, ATReqNB.length - 1) : ATReqNB;
+    var ATTasks = ATReqNB.replace(/,/g, ", #"), IsMult = (ATReqNB.includes(',') ? ' have ' : ' has ');
+    ATTasks = ATTasks.replace(/,([^,]*)$/, ' and $1');
+    $('#' + ((ATPorterID.length > 0) ? 'spanMTTasks' : 'spanMTNTasks')).text("#" + ATTasks + IsMult);
+
+    if (ATPorterID.length > 0) {
+        var bothNames = ATPorterName + ((SubName.length > 0) ? ' & ' + SubName : '');
+        $('#spanMTPorter').text(bothNames + ' ');
+        $('#spanMTPorterNTasks').text(bothNames + ' ');
+    }
 
     $.ajax({
         async: true,
-        url: hurl + "Service/ServiceAddTask.aspx?Process=ASSIGNTASKS&PORTERID=" + ATPorterID + "&REQUESTIDS=" + PorterCurTasks + "&USERID=" + UID,
-        type: 'POST',
-        data: 'pData',
-        dataType: 'json',
+        url: hurl + "Service/ServiceAddTask.aspx?Process=ASSIGNTASKS&PORTERID=" + ATPorterID +
+            "&SUBPORTERID=" + SubID + "&REQUESTIDS=" + PorterCurTasks + "&USERID=" + UID +
+            "&MULTIPORTER=" + (IsMultiPorterEnabled() ? "1" : "0"),
+        type: 'POST', data: 'pData', dataType: 'json',
         success: function (data) {
-
             if (data[0].RESULT.split("_")[0] === 'TRUE') {
-
                 var ModalDone = ((ATPorterID.length > 0) ? ((PorterCurTasks.length > 0) ? "ModalMTDone" : "successMTNoTask") : "successMTNoporter");
-
-                var divProcess = ((ATPorterID.length > 0) ? ((PorterCurTasks.length > 0) ? "divAssignedPercentage" : "divPendingPercentage") : "divPendingPercentage");
-
-
-
-
                 PorterCurTasks = ''; PendingTasks = ''; ATPorterID = ''; ATPorterName = ''; ATReqNB = '';
-                ToUpdate = !ToUpdate; // ReloadLinks();
-                //Select(divProcess, "PENDING"); //CProcess = '3'; LoadGrid(CProcess);
+                SubPorterID = ''; SubPorterName = '';
+                ToUpdate = !ToUpdate;
                 SelectStatus('3');
                 ShowModalPopUp(ModalDone);
                 setTimeout(function () { HideModalPopUp('ModalAddTask'); }, 400);
                 setTimeout(function () { HideModalPopUp(ModalDone); }, 3000);
                 ATStatus = ''; clearMT();
-                //GetMap();
             }
-        },
-        error: function (data) {
-
         }
-
     });
-
 }
+
 
 
 function RaiseDuplicate(ReqID) {
@@ -1791,86 +1803,64 @@ function RaiseDuplicate(ReqID) {
 }
 
 
-function GetPorterTasks(PorterID) {
-    var ContainerID1 = "gridPenTask"; PorterCurTasks = "", ATPorterID = PorterID;
-
+function GetPorterTasks(PorterID, SubID) {
+    SubID = SubID || '';
+    var ContainerID1 = "gridPenTask";
+    PorterCurTasks = ""; ATReqNB = ""; PendingTasks = ""; ATPorterID = PorterID;
 
     $.ajax({
         async: true,
-        url: hurl + "Service/ServiceAddTask.aspx?Process=PENDINGTASKS&PORTERID=" + PorterID,
-        type: 'POST',
-        data: 'pData',
-        dataType: 'json',
+        url: hurl + "Service/ServiceAddTask.aspx?Process=PENDINGTASKS&PORTERID=" + PorterID +
+            "&SUBPORTERID=" + SubID + "&MULTIPORTER=" + (IsMultiPorterEnabled() ? "1" : "0"),
+        type: 'POST', data: 'pData', dataType: 'json',
         success: function (data) {
-
-
-            var TablePending = "<table width='95%' class='table scroll table-bordered'' cellpadding='5' cellspacing='5' style='border-collapse: collapse;border: 1px solid gray;margin-top: 10px;'> <tr style='border: 1px solid gray;height:30px;'> " +
-                "<td align='center'style='width:50px;vertical-align: middle;border: 1px solid gray;font-family: monospace;font-size: 16px;'> REQ NO.  </td> " +
-                " <td align='left' style='max-width: 110px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;'> FROM </td>" +
-                " <td align='left' style='max-width: 100px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;'> CATEGORY </td> " +
-                " <td align='left' style='max-width: 70px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;'> PATIENT NAME </td> " +
-                " <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;'> STATUS </td> " +
-                " <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;'> CURRENT <br/> PORTER </td> " +
-                " <td align='left' style='width:50px;border: 1px solid white;border-bottom: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;' > </td> </tr > ";
-
-
+            var td = "border:1px solid gray;vertical-align:middle;font-family:monospace;font-size:14px;padding-left:10px;word-wrap:break-word;";
+            var TablePending = "<table width='95%' class='table scroll table-bordered' cellpadding='5' cellspacing='5' style='border-collapse:collapse;border:1px solid gray;margin-top:10px;'>" +
+                "<tr style='border:1px solid gray;height:30px;'>" +
+                "<td align='center' style='width:50px;" + td + "font-size:16px;'> REQ NO. </td>" +
+                "<td align='left' style='max-width:110px;" + td + "'> FROM </td>" +
+                "<td align='left' style='max-width:100px;" + td + "'> CATEGORY </td>" +
+                "<td align='left' style='max-width:70px;" + td + "'> PATIENT NAME </td>" +
+                "<td align='left' style='max-width:50px;" + td + "'> STATUS </td>" +
+                "<td align='left' style='max-width:50px;" + td + "'> CURRENT <br/> PORTER </td>" +
+                "<td style='width:50px;border:1px solid white;border-bottom:1px solid gray;'></td></tr>";
 
             $.each(data, function (key, value) {
+                var statusID = value.STATUSID, ReqstID = value.REQUESTID,
+                    IPorterID = value.PORTERID, ISubPorterID = value.SUBPORTERID,
+                    RStatus = (statusID == '2') ? 'Pending' : ((statusID == '3') ? 'Assigned' : 'In-Progress'),
+                    IsMine = !!((PorterID && (IPorterID == PorterID || ISubPorterID == PorterID)) ||
+                        (SubID && (ISubPorterID == SubID || IPorterID == SubID)));
 
-                var ReqNB = value.REQNB, from = value.FROM, category = value.CATEGORY, statusID = value.STATUSID, ReqstID = value.REQUESTID, IPorterID = value.PORTERID, RPorterName = value.PORTERNAME, RPatientName = value.PATIENTNAME,
+                var rowStart = "<tr style='border:1px solid gray;height:25px;'>" +
+                    "<td align='center' style='width:50px;" + td + "'> #" + ReqstID + "</td>" +
+                    "<td align='left' style='max-width:110px;" + td + "'>" + value.FROM + "</td>" +
+                    "<td align='left' style='max-width:100px;" + td + "'>" + value.CATEGORY + "</td>" +
+                    "<td align='left' style='max-width:70px;" + td + "'>" + value.PATIENTNAME + "</td>" +
+                    "<td align='left' style='max-width:50px;" + td + "'>" + RStatus + "</td>" +
+                    "<td align='left' style='max-width:50px;" + td + "'>" + value.PORTERNAME + "</td>";
 
-                    RStatus = (statusID == '2') ? 'Pending' : ((statusID == '3') ? 'Assigned' : 'In-Progress');
-
-
+                var click = " onclick='setCurTasks(\"" + ReqstID + "\",\"" + ReqstID + "\");' ";
 
                 switch (statusID) {
                     case 3:
                     case 4:
-                        var OnClick = (statusID == 4) ? "onclick='return false;' " : " onclick='setCurTasks(" + '"' + ReqstID + '"' + ',"' + ReqstID + '"' + ");' "
-                        if (IPorterID == PorterID) {
-                            PorterCurTasks += ReqstID + "_";
-                            ATReqNB += ReqstID + ",";
-                        }
-                        //PendingTasks += ReqstID + "_";
-                        var checkedIcon = "<img id='CurTask" + ReqstID + "' src='../images/" + ((IPorterID == PorterID) ? "Check.png" : "UnCheck.png") + "' alt='Add'  height='20px' class='IconAddTask' " + OnClick + " style='cursor:pointer' />";
-
-                        //var checkedIcon = "<img id='CurTask" + ReqstID + "' src='../images/UnCheck.png' alt='Add'  height='20px' class='IconAddTask' onclick='setCurTasks(" + '"' + ReqstID + '"' + ',"' + ReqstID + '"' + ");' style='cursor:pointer' />";
-                        TablePending += "<tr style='border: 1px solid gray;height:25px;' > <td align='center'style='width:50px;vertical-align: middle;border: 1px solid gray;font-family: monospace;font-size: 14px;'> #" + ReqstID +
-                            " </td>   <td align='left' style='max-width: 110px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + from +
-                            " </td>   <td align='left' style='max-width: 100px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + category + "</td>" +
-                            " </td>   <td align='left' style='max-width: 70px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RPatientName + "</td>" +
-                            " </td>   <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RStatus + "</td>" +
-                            " </td>   <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RPorterName + "</td>" +
-                            " <td align='left' style='width:50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;' >" + checkedIcon + " </td> </tr > ";
-
+                        if (statusID == 4) click = " onclick='return false;' ";
+                        if (IsMine) { PorterCurTasks += ReqstID + "_"; ATReqNB += ReqstID + ","; }
+                        TablePending += rowStart + "<td align='left' style='width:50px;" + td + "'><img id='CurTask" + ReqstID +
+                            "' src='../images/" + (IsMine ? "Check.png" : "UnCheck.png") + "' height='20px' class='IconAddTask'" + click + "style='cursor:pointer' /></td></tr>";
                         break;
                     case 2:
                         PendingTasks += ReqstID + "_";
-                        var UncheckedIcon = "<img id='CurTask" + ReqstID + "' src='../images/UnCheck.png' alt='Add'  height='20px' class='IconAddTask' onclick='setCurTasks(" + '"' + ReqstID + '"' + ',"' + ReqstID + '"' + ");' style='cursor:pointer' />";
-                        TablePending += "<tr style='border: 1px solid gray;height:25px;' > <td align='center'style='width:50px;vertical-align: middle;border: 1px solid gray;font-family: monospace;font-size: 14px;'> #" + ReqstID +
-                            " </td>   <td align='left' style='max-width: 110px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + from +
-                            " </td>   <td align='left' style='max-width: 100px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + category + "</td>" +
-                            " </td>   <td align='left' style='max-width: 70px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RPatientName + "</td>" +
-                            " </td>   <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RStatus + "</td>" +
-                            " </td>   <td align='left' style='max-width: 50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;word-wrap: break-word;' > " + RPorterName + "</td>" +
-                            " <td align='left' style='width:50px;border: 1px solid gray;vertical-align: middle;font-family: monospace;font-size: 14px;padding-left: 10px;' >" + UncheckedIcon + " </td> </tr > ";
+                        TablePending += rowStart + "<td align='left' style='width:50px;" + td + "'><img id='CurTask" + ReqstID +
+                            "' src='../images/UnCheck.png' height='20px' class='IconAddTask'" + click + "style='cursor:pointer' /></td></tr>";
                         break;
                 }
-
             });
             TablePending += "</table>";
-            $('#' + ContainerID1 + '').html(TablePending);
-
-            //$('#' + ContainerID).css('display', ((data.length > 0) ? 'block' : 'none'));
-
-
-        },
-        error: function (data) {
-
+            $('#' + ContainerID1).html(TablePending);
         }
-
     });
-
 }
 function InitCancel(RequestID, ReqNB, ModalPopup, MUIndex) {
     document.getElementById('HFCancelReqID').value = RequestID; $('#canReqID').html(ReqNB);
@@ -2073,7 +2063,80 @@ function OnHoldCurrentRequest(Reason, ReqID, PoreterID, MUIndex) {
     //setTimeout(function () { ReloadLinksButton(); }, 500);
 
 }
+var SubPorterID = '', SubPorterName = '';
+window.IS_MULTIPORTER = 0;
 
+function InitSubPorterSumo() {
+    var $sub = $('#search_SubPorterMT');
+    if ($sub.length && !$sub[0].sumo) {
+        $sub.SumoSelect({ search: true, csvDispCount: 3, captionFormat: '{0} Selected', okCancelInMulti: false, selectAll: false });
+    }
+}
+
+function LoadMTSubPorters() {
+    var $sub = $('#search_SubPorterMT');
+    InitSubPorterSumo();
+    $.ajax({
+        async: true,
+        url: hurl + "SERVICE/Service.aspx?Process=GETMTPORTERS",
+        type: 'POST', data: 'pData', dataType: 'json',
+        success: function (data) {
+            var opts = [$('<option>').val('0').text('--Select--')];
+            $.each(data, function (k, v) {
+                opts.push($('<option>').val(v.PORTERID).text(v.PORTERNAME + '(' + v.STATUS + ')'));
+            });
+            $sub.empty().append(opts);
+            $sub[0].sumo.reload();
+            $sub[0].sumo.selectItem('0');
+        }
+    });
+}
+
+function OnChangeMTSubPorters(ele) {
+    var value = $(ele).val(), selText = $('#search_SubPorterMT option:selected').text();
+    SubPorterID = (value && value !== '0') ? value : '';
+    SubPorterName = selText.split("(")[0];
+    if (hasVal(ATPorterID) && hasVal(SubPorterID))
+        return;
+    PendingTasks = ''; PorterCurTasks = ''; ATReqNB = '';
+    GetPorterTasks(ATPorterID || '', SubPorterID);
+}
+
+function ResetTaskSelection() {
+    $('.IconAddTask').attr('src', "../images/UnCheck.png");
+    PorterCurTasks = ''; ATReqNB = '';
+}
+
+function IsMultiPorterEnabled() {
+    var chk = document.getElementById('chkMultiPorterAssign');
+    return chk ? chk.checked : false;
+}
+
+function OnToggleMultiPorter(chk) {
+    var isMulti = chk.checked ? 1 : 0;
+    window.IS_MULTIPORTER = isMulti;
+
+    var porterId = $('#search_PorterMT').val();
+    var currentPorter = (porterId && porterId !== '0') ? porterId : (ATPorterID || '');
+
+    if (isMulti) {
+        $('#spanSubPorter').css('display', 'inline-block');
+        LoadMTSubPorters();
+    } else {
+        $('#spanSubPorter').css('display', 'none');
+        var $sub = $('#search_SubPorterMT');
+        if ($sub[0] && $sub[0].sumo) $sub[0].sumo.selectItem('0');
+        SubPorterID = ''; SubPorterName = '';
+    }
+
+    ResetTaskSelection();
+    GetPorterTasks(currentPorter);   // server filters by MULTIPORTER
+}
+
+function removeFromList(list, id, sep) {
+    var arr = (list || '').split(sep).filter(function (x) { return x && x !== String(id); });
+    return arr.length ? arr.join(sep) + sep : '';
+}
 function setCurTasks(RequestID, ReqNB) {
 
     var Img = $('#CurTask' + RequestID); var CurSrc = $(Img).attr('src'); var NewSrc = ((CurSrc == "../images/Check.png") ? "../images/UnCheck.png" : "../images/Check.png");
@@ -2291,7 +2354,7 @@ function LoadDepartments() {
 
 
             $.each(data, function (key, value) {
-                drpFilter.append('<option value="' + value.DEPARTMENTID + '">' + value.DEPARTMENTDISPLAYNAME + '</option>');
+                drpFilter.append('<option value="' + value.GROUPID + '">' + value.GROUPNAME + '</option>');
             });
 
             if (drpFilter[0] && drpFilter[0].sumo) {

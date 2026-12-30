@@ -446,7 +446,7 @@
                                             OnCommand="GridRoles_Command" OnRowClick="rowOnClick" />
                                         <Scrolling AllowScroll="True" UseStaticHeaders="true" ScrollHeight="700px"></Scrolling>
                                     </ClientSettings>
-                                    <MasterTableView ClientDataKeyNames="ID,ISACTIVE,HOME,TRACK,REPORTS,ROUTINE,PORTER,TASKTYPE,LOCATIONS,UPLOAD,GROUP,REMARKS,USERS,ROLES,ROLENAME,P3RFORMLOGS,BREAKS,DEPARTMENT,VIC"
+                                    <MasterTableView ClientDataKeyNames="ID,ISACTIVE,HOME,TRACK,REPORTS,ROUTINE,PORTER,TASKTYPE,LOCATIONS,UPLOAD,GROUP,REMARKS,USERS,ROLES,ROLENAME,P3RFORMLOGS,BREAKS,VIC"
                                         NoMasterRecordsText="NO REQUEST FOUND." TableLayout="Fixed" PageSize="15">
                                         <NoRecordsTemplate>
                                             <div class="LinkFont" style="padding-left: 10%">
@@ -485,11 +485,7 @@
                                                                   
                                                 </ClientItemTemplate>
                                             </telerik:GridTemplateColumn>
-                                            <telerik:GridTemplateColumn HeaderText="DEPARTMENT" DataField="DEPARTMENT" UniqueName="DEPARTMENT">
-                                                <HeaderStyle HorizontalAlign="Center" />
-                                                <ClientItemTemplate>
-                                                </ClientItemTemplate>
-                                            </telerik:GridTemplateColumn>
+    
                                             <telerik:GridTemplateColumn HeaderText="REPORTS" DataField="REPORTS" UniqueName="REPORTS">
                                                 <HeaderStyle HorizontalAlign="Center" />
                                                 <ClientItemTemplate>
@@ -804,10 +800,7 @@
                                                     <label style="font-size: 14px;">BREAKS</label>
                                                     <img src="../images/CNoCheck.png" id="chkBREAKS" onclick="changeCheck(this);" style="width: 25px" class="MultiPorter">
                                                 </div>
-                                                <div class="col-md-3">
-                                                    <label style="font-size: 14px;">DEPARTMENT</label>
-                                                    <img src="../images/CNoCheck.png" id="chkDEPARTMENT" onclick="changeCheck(this);" style="width: 25px" class="MultiPorter">
-                                                </div>
+   
                                             </div>
 
                                         </div>

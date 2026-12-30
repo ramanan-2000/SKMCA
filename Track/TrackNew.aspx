@@ -57,7 +57,7 @@
                         drp.empty();
                         drp.append('<option value="0">-- Select --</option>');
                         $.each(data, function (key, value) {
-                            drp.append('<option value="' + value.DEPARTMENTID + '">' + value.DEPARTMENTDISPLAYNAME + '</option>');
+                            drp.append('<option value="' + value.GROUPID + '">' + value.GROUPNAME + '</option>');
                         });
 
                         drp.SumoSelect({
@@ -423,7 +423,7 @@
                                 </div>
                                 <div class="section-head-right d-flex align-items-center" style="gap: 15px;">
                                     <div class="d-flex align-items-center">
-                                        <label style="margin-right: 10px; margin-bottom: 0; font-weight: bold; color: red; white-space: nowrap;">DEPARTMENT</label>
+                                        <label style="margin-right: 10px; margin-bottom: 0; font-weight: bold; color: red; white-space: nowrap;">GROUP</label>
 
                                         <!-- REMOVE multiple="multiple" here! -->
                                         <select id="selDepartmentTrack" style="width: 250px;" onchange="onDepartmentChangeTrack()">
